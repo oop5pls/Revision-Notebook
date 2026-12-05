@@ -69,7 +69,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             response = await self.client.get('/file/list')
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), [
-            {'filename': 'terms.csv'}, {'filename': 'terms.csv'}, {'filename': 'notes.csv'}
+            {'id': paths[0], 'filename': 'terms.csv'}, {'id': paths[1], 'filename': 'terms.csv'}, {'id': paths[2], 'filename': 'notes.csv'}
         ])
 
     async def test_list_empty(self):
@@ -92,6 +92,24 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         with patch('backend.api.files_router.save_upload_file', AsyncMock(side_effect=OSError('disk full'))):
             response = await self.client.post('/file/upload', files={'file': ('terms.csv', b'term,definition\na,b')}, data={'category': 'c', 'subject': 's'})
         self.assertEqual(response.status_code, 500)
+
+    async def test_original_upload_removed_after_processing(self):
+        for status, retryable, code in [('indexed', False, 200), ('indexing_pending', True, 202)]:
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as directory:
+                async def process(path, category, subject):
+                    self.assertTrue(Path(path).is_file())
+                    return {'status': status, 'path': path, 'retryable': retryable}
+
+                with patch.object(file_storage, 'UPLOAD_ROOT', Path(directory)), patch(
+                    'backend.api.files_router.validate_file_type'
+                ), patch('backend.api.files_router.process_csv_to_db', side_effect=process):
+                    response = await self.client.post('/file/upload',
+                        files={'file': ('terms.csv', b'term,definition\na,b')},
+                        data={'category': 'c', 'subject': 's'})
+                self.assertEqual(response.status_code, code)
+                self.assertEqual(response.json()['status'], status)
+                self.assertFalse(Path(response.json()['path']).exists())
+                self.assertEqual(list(Path(directory).iterdir()), [])
 
     async def test_retry_missing_and_success(self):
         with patch('backend.services.ingestion.index_file', AsyncMock(side_effect=LookupError())):

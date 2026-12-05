@@ -171,7 +171,40 @@ function createFileItem(file) {
     name.textContent = file.filename;
     item.appendChild(name);
 
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "delete-btn";
+    button.textContent = "Delete";
+    button.addEventListener("click", () => confirmFileDeletion(file, button));
+    item.appendChild(button);
+
     return item;
+}
+
+function confirmFileDeletion(file, button) {
+    const dialog = document.getElementById("delete-dialog");
+    if (dialog.open) return;
+    document.getElementById("delete-message").textContent =
+        `Are you sure you want to delete ${file.filename} and all its terms?`;
+    dialog.returnValue = "cancel";
+    dialog.addEventListener("close", async () => {
+        if (dialog.returnValue !== "yes") return;
+        button.disabled = true;
+        try {
+            const params = new URLSearchParams({ file_id: file.id });
+            const response = await fetch(`${CONFIG.fileDeleteRoute}?${params}`, { method: "DELETE" });
+            if (!response.ok) {
+                const error = await response.json().catch(() => ({}));
+                throw new Error(error.detail || `Deletion failed: ${response.status}`);
+            }
+            await refreshFileList();
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            button.disabled = false;
+        }
+    }, { once: true });
+    dialog.showModal();
 }
 
 refreshFileList();
