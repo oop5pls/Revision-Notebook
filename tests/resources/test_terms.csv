@@ -1,0 +1,7 @@
+term,definition
+Primary Key,A unique identifier for each row in a database table
+Foreign Key,A reference to a primary key in another table
+Normalization,Organizing database tables to reduce redundant data
+Deadlock,A situation where transactions wait indefinitely for one another
+Binary Search,An algorithm that searches sorted data by repeatedly halving the search space
+Stack,A data structure operating in last-in-first-out order

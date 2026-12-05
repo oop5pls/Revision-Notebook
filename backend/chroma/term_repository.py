@@ -16,9 +16,19 @@ def query_vectors(query_vector, top_k=5):
     count = collection.count()
     if count == 0 or top_k <= 0:
         return []
-    result = collection.query(query_embeddings=[query_vector], n_results=min(top_k, count))
+    result = collection.query(
+        query_embeddings=[query_vector], n_results=min(top_k, count))
     return result["ids"][0]
 
 
 def delete_vector(vector_id):
     get_collection().delete(ids=[vector_id])
+
+
+def query_natural_language(query_text: str, top_k: int = 5) -> list[str]:
+    collection = get_collection()
+    count = collection.count()
+    if count == 0 or top_k <= 0:
+        return []
+    result = collection.query(query_texts=[query_text], n_results=min(top_k, count), include=[])
+    return result["ids"][0]

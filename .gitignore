@@ -26,3 +26,7 @@ test_data/
 local_markdowns/
 
 chroma_data/
+
+#internal documents
+internal_info.txt
+internal-docs/

@@ -1,11 +1,13 @@
 const CONFIG = {
     queryRoute: "/query",
     fileUploadRoute: "/file/upload",
+    fileListRoute: "/file/list",
     fileDeleteRoute: "/file/delete",
 };
 
 const queryInput = document.getElementById("query-input");
 const queryForm = document.querySelector(".query-form");
+const submitQueryBtn = document.getElementById("submit-query");
 const resultsBox = document.getElementById("query-results");
 const fileInput = document.getElementById("file-input");
 const categoryInput = document.getElementById("category-input");
@@ -13,13 +15,16 @@ const subjectInput = document.getElementById("subject-input");
 const fileList = document.getElementById("file-list");
 const submitUploadBtn = document.getElementById("submit-upload-btn");
 const selectedFileNameDisplay = document.getElementById("selected-file-name");
+let fileListRequest = 0;
 
 queryForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const query = queryInput?.value.trim();
-    if (!query || !resultsBox) return;
+    if (!query || !resultsBox || resultsBox.getAttribute("aria-busy") === "true") return;
 
-    resultsBox.innerHTML = '<p class="placeholder-text">Searching knowledge base...</p>';
+    showQueryMessage("Searching knowledge base...");
+    resultsBox.setAttribute("aria-busy", "true");
+    if (submitQueryBtn) submitQueryBtn.disabled = true;
 
     try {
         const response = await fetch(CONFIG.queryRoute, {
@@ -30,11 +35,58 @@ queryForm?.addEventListener("submit", async (event) => {
         if (!response.ok) throw new Error(`Query failed: ${response.status}`);
 
         const data = await response.json();
-        resultsBox.textContent = data.result;
+        renderQueryResults(data.results);
     } catch (error) {
-        resultsBox.textContent = `Error: ${error instanceof Error ? error.message : "Unknown error"}`;
+        showQueryMessage(`Error: ${error instanceof Error ? error.message : "Unknown error"}`, "query-error");
+    } finally {
+        resultsBox.setAttribute("aria-busy", "false");
+        if (submitQueryBtn) submitQueryBtn.disabled = false;
     }
 });
+
+function showQueryMessage(message, className = "placeholder-text") {
+    const paragraph = document.createElement("p");
+    paragraph.className = className;
+    paragraph.textContent = message;
+    resultsBox.replaceChildren(paragraph);
+}
+
+function renderQueryResults(results) {
+    if (!Array.isArray(results)) throw new Error("Unexpected query response");
+    if (results.length === 0) {
+        showQueryMessage("No matching terms found.");
+        return;
+    }
+
+    const heading = document.createElement("h2");
+    heading.className = "results-heading";
+    heading.textContent = `${results.length} ${results.length === 1 ? "result" : "results"}`;
+
+    const list = document.createElement("ol");
+    list.className = "query-result-list";
+    for (const result of results) {
+        const item = document.createElement("li");
+        item.className = "query-result";
+
+        const term = document.createElement("h3");
+        term.textContent = result.term;
+        const definition = document.createElement("p");
+        definition.className = "query-result-definition";
+        definition.textContent = result.definition;
+        item.append(term, definition);
+
+        if (result.file_of_origin) {
+            const source = document.createElement("p");
+            source.className = "query-result-source";
+            const filename = result.file_of_origin.split(/[\\/]/).pop();
+            source.textContent = `Source: ${filename}`;
+            item.appendChild(source);
+        }
+
+        list.appendChild(item);
+    }
+    resultsBox.replaceChildren(heading, list);
+}
 
 fileInput?.addEventListener("change", () => {
     const file = fileInput.files?.[0];
@@ -75,23 +127,51 @@ submitUploadBtn?.addEventListener("click", async () => {
         });
         if (!response.ok) throw new Error(`Upload failed: ${response.status}`);
 
-        const data = await response.json();
-        addFileToList(file.name, data.id ?? file.name);
+        await refreshFileList();
+        fileInput.value = "";
+        selectedFileNameDisplay.textContent = "No file selected";
     } catch (error) {
         alert(`Upload error: ${error instanceof Error ? error.message : "Unknown error"}`);
     }
 });
 
-function addFileToList(filename, id) {
-    if (!fileList) return;
-    fileList.querySelector(".placeholder")?.remove();
+function showFileListMessage(message) {
+    const item = document.createElement("li");
+    item.className = "file-item placeholder";
+    item.textContent = message;
+    fileList.replaceChildren(item);
+}
 
+async function refreshFileList() {
+    if (!fileList) return;
+    const request = ++fileListRequest;
+    try {
+        const response = await fetch(CONFIG.fileListRoute, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Could not load documents: ${response.status}`);
+        const files = await response.json();
+        if (request !== fileListRequest) return;
+        if (!Array.isArray(files)) throw new Error("Unexpected file list response");
+        if (files.length === 0) {
+            showFileListMessage("No documents uploaded yet.");
+            return;
+        }
+        fileList.replaceChildren(...files.map(createFileItem));
+    } catch (error) {
+        if (request === fileListRequest) {
+            showFileListMessage(`Unable to load documents. ${error.message}`);
+        }
+    }
+}
+
+function createFileItem(file) {
     const item = document.createElement("li");
     item.className = "file-item";
 
     const name = document.createElement("span");
-    name.textContent = filename;
+    name.textContent = file.filename;
     item.appendChild(name);
 
-    fileList.appendChild(item);
+    return item;
 }
+
+refreshFileList();

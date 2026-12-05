@@ -6,9 +6,23 @@ from pydantic import BaseModel
 from backend.services.file_storage import save_upload_file, remove_upload
 from backend.services.file_validation import validate_file_type
 from backend.services.ingestion import process_csv_to_db, retry_file_index
+from backend.database.term_repository import get_uploaded_files
 
 router = APIRouter(prefix="/file")
 logger = logging.getLogger(__name__)
+
+
+class UploadedFileResponse(BaseModel):
+    filename: str
+
+
+@router.get('/list', response_model=list[UploadedFileResponse])
+async def list_files():
+    paths = await get_uploaded_files()
+    return [
+        UploadedFileResponse(filename=path.replace('\\', '/').rsplit('/', 1)[-1])
+        for path in paths
+    ]
 
 
 @router.post('/upload')
