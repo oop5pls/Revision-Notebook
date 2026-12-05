@@ -63,6 +63,21 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
     async def asyncTearDown(self):
         await self.client.aclose()
 
+    async def test_list_uploaded_files(self):
+        paths = [r'C:\uploads\abc\terms.csv', '/uploads/def/terms.csv', '/uploads/ghi/notes.csv']
+        with patch('backend.api.files_router.get_uploaded_files', AsyncMock(return_value=paths)):
+            response = await self.client.get('/file/list')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), [
+            {'filename': 'terms.csv'}, {'filename': 'terms.csv'}, {'filename': 'notes.csv'}
+        ])
+
+    async def test_list_empty(self):
+        with patch('backend.api.files_router.get_uploaded_files', AsyncMock(return_value=[])):
+            response = await self.client.get('/file/list')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), [])
+
     async def test_validation_error_and_cleanup(self):
         with patch('backend.api.files_router.save_upload_file', AsyncMock(return_value='saved.csv')), patch(
             'backend.api.files_router.open', unittest.mock.mock_open()

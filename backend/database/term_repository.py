@@ -112,3 +112,11 @@ async def get_rows_by_id(ids: list[str]) -> list[models.Term]:
     terms_by_id = {term.term_id: term for term in terms}
 
     return [terms_by_id[id] for id in ids if id in terms_by_id]
+
+
+async def get_uploaded_files() -> list[str]:
+    async with AsyncSession(engine) as session:
+        result = await session.exec(
+            select(models.Files.full_file_name).order_by(models.Files.full_file_name)
+        )
+        return list(result.all())

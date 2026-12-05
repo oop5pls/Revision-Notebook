@@ -1,6 +1,7 @@
 const CONFIG = {
     queryRoute: "/query",
     fileUploadRoute: "/file/upload",
+    fileListRoute: "/file/list",
     fileDeleteRoute: "/file/delete",
 };
 
@@ -14,6 +15,7 @@ const subjectInput = document.getElementById("subject-input");
 const fileList = document.getElementById("file-list");
 const submitUploadBtn = document.getElementById("submit-upload-btn");
 const selectedFileNameDisplay = document.getElementById("selected-file-name");
+let fileListRequest = 0;
 
 queryForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -125,23 +127,51 @@ submitUploadBtn?.addEventListener("click", async () => {
         });
         if (!response.ok) throw new Error(`Upload failed: ${response.status}`);
 
-        const data = await response.json();
-        addFileToList(file.name, data.id ?? file.name);
+        await refreshFileList();
+        fileInput.value = "";
+        selectedFileNameDisplay.textContent = "No file selected";
     } catch (error) {
         alert(`Upload error: ${error instanceof Error ? error.message : "Unknown error"}`);
     }
 });
 
-function addFileToList(filename, id) {
-    if (!fileList) return;
-    fileList.querySelector(".placeholder")?.remove();
+function showFileListMessage(message) {
+    const item = document.createElement("li");
+    item.className = "file-item placeholder";
+    item.textContent = message;
+    fileList.replaceChildren(item);
+}
 
+async function refreshFileList() {
+    if (!fileList) return;
+    const request = ++fileListRequest;
+    try {
+        const response = await fetch(CONFIG.fileListRoute, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Could not load documents: ${response.status}`);
+        const files = await response.json();
+        if (request !== fileListRequest) return;
+        if (!Array.isArray(files)) throw new Error("Unexpected file list response");
+        if (files.length === 0) {
+            showFileListMessage("No documents uploaded yet.");
+            return;
+        }
+        fileList.replaceChildren(...files.map(createFileItem));
+    } catch (error) {
+        if (request === fileListRequest) {
+            showFileListMessage(`Unable to load documents. ${error.message}`);
+        }
+    }
+}
+
+function createFileItem(file) {
     const item = document.createElement("li");
     item.className = "file-item";
 
     const name = document.createElement("span");
-    name.textContent = filename;
+    name.textContent = file.filename;
     item.appendChild(name);
 
-    fileList.appendChild(item);
+    return item;
 }
+
+refreshFileList();

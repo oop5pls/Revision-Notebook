@@ -109,11 +109,13 @@ class RetrievalIntegrationTests(unittest.IsolatedAsyncioTestCase):
                 with patch.object(pg, 'engine', engine), \
                         patch.object(chroma, 'get_collection', return_value=collection):
                     async with AsyncClient(transport=ASGITransport(app=app), base_url='http://test') as api:
+                        self.assertEqual((await api.get('/file/list')).json(), [])
                         empty = await api.post('/query', json={'query': 'anything'})
                         self.assertEqual(empty.json()['results'], [])
                         result = await process_csv_to_db(str(source), 'Computer Science', 'Databases')
                         self.assertEqual(result['status'], 'indexed')
                         self.assertEqual(collection.count(), 6)
+                        self.assertEqual((await api.get('/file/list')).json(), [{'filename': 'test_terms.csv'}])
 
                         for question, expected in [
                             ('How can I uniquely identify a database row?', 'Primary Key'),
