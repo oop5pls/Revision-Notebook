@@ -17,11 +17,11 @@
 
         <div class="query-container">
             <form class="query-form">
-                <input type="text" id="query-input" placeholder="What would you like to know?">
-                <button type="submit" id="submit-query">Ask</button>
+                <input type="text" id="query-input" aria-label="Search query" placeholder="What would you like to know?" required>
+                <button type="submit" id="submit-query">Search</button>
             </form>
-            <div id="query-results" class="results-box">
-                <p class="placeholder-text">Your answer will appear here...</p>
+            <div id="query-results" class="results-box" aria-live="polite" aria-busy="false">
+                <p class="placeholder-text">Relevant terms and definitions will appear here...</p>
             </div>
         </div>
     </header>

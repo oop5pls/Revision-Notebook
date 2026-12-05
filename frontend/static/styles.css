@@ -70,6 +70,7 @@ header {
 
 .query-form input {
     flex: 1;
+    min-width: 0;
     background: transparent;
     border: none;
     color: var(--text-main);
@@ -94,6 +95,12 @@ header {
     transform: translateY(-1px);
 }
 
+.query-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
 .results-box {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -107,6 +114,52 @@ header {
 .placeholder-text {
     color: var(--text-muted);
     font-style: italic;
+    text-align: center;
+}
+
+.results-heading {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.query-result-list {
+    display: grid;
+    gap: 12px;
+    padding-left: 24px;
+}
+
+.query-result {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-color);
+    overflow-wrap: anywhere;
+}
+
+.query-result::marker {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.query-result h3 {
+    color: var(--accent-hover);
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.query-result-definition {
+    white-space: pre-wrap;
+}
+
+.query-result-source {
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.query-error {
+    color: #fca5a5;
     text-align: center;
 }
 

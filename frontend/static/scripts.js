@@ -6,6 +6,7 @@ const CONFIG = {
 
 const queryInput = document.getElementById("query-input");
 const queryForm = document.querySelector(".query-form");
+const submitQueryBtn = document.getElementById("submit-query");
 const resultsBox = document.getElementById("query-results");
 const fileInput = document.getElementById("file-input");
 const categoryInput = document.getElementById("category-input");
@@ -17,9 +18,11 @@ const selectedFileNameDisplay = document.getElementById("selected-file-name");
 queryForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const query = queryInput?.value.trim();
-    if (!query || !resultsBox) return;
+    if (!query || !resultsBox || resultsBox.getAttribute("aria-busy") === "true") return;
 
-    resultsBox.innerHTML = '<p class="placeholder-text">Searching knowledge base...</p>';
+    showQueryMessage("Searching knowledge base...");
+    resultsBox.setAttribute("aria-busy", "true");
+    if (submitQueryBtn) submitQueryBtn.disabled = true;
 
     try {
         const response = await fetch(CONFIG.queryRoute, {
@@ -30,11 +33,58 @@ queryForm?.addEventListener("submit", async (event) => {
         if (!response.ok) throw new Error(`Query failed: ${response.status}`);
 
         const data = await response.json();
-        resultsBox.textContent = data.result;
+        renderQueryResults(data.results);
     } catch (error) {
-        resultsBox.textContent = `Error: ${error instanceof Error ? error.message : "Unknown error"}`;
+        showQueryMessage(`Error: ${error instanceof Error ? error.message : "Unknown error"}`, "query-error");
+    } finally {
+        resultsBox.setAttribute("aria-busy", "false");
+        if (submitQueryBtn) submitQueryBtn.disabled = false;
     }
 });
+
+function showQueryMessage(message, className = "placeholder-text") {
+    const paragraph = document.createElement("p");
+    paragraph.className = className;
+    paragraph.textContent = message;
+    resultsBox.replaceChildren(paragraph);
+}
+
+function renderQueryResults(results) {
+    if (!Array.isArray(results)) throw new Error("Unexpected query response");
+    if (results.length === 0) {
+        showQueryMessage("No matching terms found.");
+        return;
+    }
+
+    const heading = document.createElement("h2");
+    heading.className = "results-heading";
+    heading.textContent = `${results.length} ${results.length === 1 ? "result" : "results"}`;
+
+    const list = document.createElement("ol");
+    list.className = "query-result-list";
+    for (const result of results) {
+        const item = document.createElement("li");
+        item.className = "query-result";
+
+        const term = document.createElement("h3");
+        term.textContent = result.term;
+        const definition = document.createElement("p");
+        definition.className = "query-result-definition";
+        definition.textContent = result.definition;
+        item.append(term, definition);
+
+        if (result.file_of_origin) {
+            const source = document.createElement("p");
+            source.className = "query-result-source";
+            const filename = result.file_of_origin.split(/[\\/]/).pop();
+            source.textContent = `Source: ${filename}`;
+            item.appendChild(source);
+        }
+
+        list.appendChild(item);
+    }
+    resultsBox.replaceChildren(heading, list);
+}
 
 fileInput?.addEventListener("change", () => {
     const file = fileInput.files?.[0];

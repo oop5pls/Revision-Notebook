@@ -1,9 +1,11 @@
 import time
+from typing import List
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy import text
 from sqlmodel.ext.asyncio.session import AsyncSession
-from backend.database.connection import engine
+from backend.database.connection import engine, get_session
 import backend.models.db_models as models
+from sqlmodel import select
 
 
 async def process_csv_to_pg_db(filepath: str, enriched_path: str, category: str, category_id: str, subject: str, subject_id: str):
@@ -79,7 +81,8 @@ async def process_excel_to_pg_db(file_path: str):
 async def iter_file_term_batches(filepath: str, batch_size: int = 100):
     async with AsyncSession(engine) as session:
         exists = await session.execute(
-            text("SELECT 1 FROM files WHERE full_file_name = :path"), {"path": filepath}
+            text("SELECT 1 FROM files WHERE full_file_name = :path"), {
+                "path": filepath}
         )
         if exists.scalar_one_or_none() is None:
             raise LookupError(filepath)
@@ -92,3 +95,20 @@ async def iter_file_term_batches(filepath: str, batch_size: int = 100):
                 yield rows
         finally:
             await result.close()
+
+
+async def get_rows_by_id(ids: list[str]) -> list[models.Term]:
+    if not ids:
+        return []
+
+    async with AsyncSession(engine) as session:
+        statement = select(models.Term).where(
+            models.Term.term_id.in_(ids)
+        )
+
+        result = await session.exec(statement)
+        terms = result.all()
+
+    terms_by_id = {term.term_id: term for term in terms}
+
+    return [terms_by_id[id] for id in ids if id in terms_by_id]

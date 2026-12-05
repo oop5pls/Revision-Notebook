@@ -18,6 +18,8 @@ class Category(SQLModel, table=True):
 
 
 class Term(SQLModel, table=True):
+    __tablename__ = "terms"
+
     term_id: str = Field(
         primary_key=True,
         index=True

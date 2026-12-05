@@ -17,5 +17,5 @@ term_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 file_of_origin TEXT REFERENCES files(full_file_name),
 category_id TEXT REFERENCES category(category_id),
 term TEXT UNIQUE,
-definition TEXT,
+definition TEXT
 );
