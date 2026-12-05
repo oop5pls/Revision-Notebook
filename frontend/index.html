@@ -50,6 +50,15 @@
         </section>
     </main>
 
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+        <h2 id="delete-title">Delete document?</h2>
+        <p id="delete-message"></p>
+        <form method="dialog" class="delete-actions">
+            <button value="cancel" autofocus>Cancel</button>
+            <button value="yes" class="confirm-delete">Yes</button>
+        </form>
+    </dialog>
+
     <script src="/static/scripts.js"></script>
 </body>
 

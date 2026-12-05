@@ -274,3 +274,19 @@ main {
     border: none;
     background: transparent;
 }
+
+#delete-dialog {
+    margin: auto;
+    max-width: min(440px, 90vw);
+    padding: 24px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+}
+
+#delete-dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+.delete-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.delete-actions button { padding: 8px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-color); color: var(--text-main); cursor: pointer; }
+.delete-actions .confirm-delete { background: #b91c1c; border-color: #b91c1c; }

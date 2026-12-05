@@ -25,6 +25,10 @@ def delete_vector(vector_id):
     get_collection().delete(ids=[vector_id])
 
 
+def delete_vectors_by_file(filepath: str):
+    get_collection().delete(where={"file_of_origin": filepath})
+
+
 def query_natural_language(query_text: str, top_k: int = 5) -> list[str]:
     collection = get_collection()
     count = collection.count()

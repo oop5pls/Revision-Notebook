@@ -4,6 +4,7 @@ from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from backend.services.file_storage import save_upload_file, remove_upload
+from backend.services.deletion import delete_file as delete_uploaded_file, DeletionError
 from backend.services.file_validation import validate_file_type
 from backend.services.ingestion import process_csv_to_db, retry_file_index
 from backend.database.term_repository import get_uploaded_files
@@ -13,14 +14,20 @@ logger = logging.getLogger(__name__)
 
 
 class UploadedFileResponse(BaseModel):
+    id: str
     filename: str
+
+
+class IndexRetry(BaseModel):
+    path: str
 
 
 @router.get('/list', response_model=list[UploadedFileResponse])
 async def list_files():
     paths = await get_uploaded_files()
     return [
-        UploadedFileResponse(filename=path.replace('\\', '/').rsplit('/', 1)[-1])
+        UploadedFileResponse(id=path, filename=path.replace(
+            '\\', '/').rsplit('/', 1)[-1])
         for path in paths
     ]
 
@@ -49,24 +56,21 @@ async def upload(
         result = await process_csv_to_db(saved_path, category, subject)
         return JSONResponse(status_code=202 if result["retryable"] else 200, content=result)
     except HTTPException:
-        if saved_path:
-            remove_upload(saved_path)
         raise
     except ValueError as exc:
-        if saved_path:
-            remove_upload(saved_path)
         raise HTTPException(422, str(exc)) from exc
     except Exception as exc:
-        if saved_path:
-            remove_upload(saved_path)
         logger.exception("Upload failed")
         raise HTTPException(500, "File processing failed") from exc
     finally:
-        await file.close()
-
-
-class IndexRetry(BaseModel):
-    path: str
+        try:
+            if saved_path:
+                remove_upload(saved_path)
+        except OSError:
+            # Do not report a committed database import as failed due to cleanup.
+            logger.exception("Could not remove temporary upload")
+        finally:
+            await file.close()
 
 
 @router.post('/retry-index')
@@ -76,3 +80,18 @@ async def retry_index(request: IndexRetry):
     except LookupError as exc:
         raise HTTPException(404, "File not found in PostgreSQL") from exc
     return JSONResponse(status_code=202 if result["retryable"] else 200, content=result)
+
+
+@router.delete('/delete')
+async def delete_file(file_id: str):
+    try:
+        await delete_uploaded_file(file_id)
+        return {"status": "deleted"}
+    except LookupError as exc:
+        raise HTTPException(404, "File not found") from exc
+    except DeletionError as exc:
+        logger.exception("File deletion failed")
+        raise HTTPException(503, str(exc)) from exc
+    except Exception as exc:
+        logger.exception("File deletion failed")
+        raise HTTPException(500, "File deletion failed") from exc

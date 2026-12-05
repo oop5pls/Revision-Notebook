@@ -4,13 +4,15 @@ from pathlib import Path
 from backend.services.csv_parser import enrich_csv
 from backend.database.term_repository import process_csv_to_pg_db
 from backend.services.indexing import index_file
+from backend.services.file_locks import file_lock
 
 logger = logging.getLogger(__name__)
 
 
 async def retry_file_index(filepath: str):
     try:
-        await index_file(filepath)
+        async with file_lock(filepath):
+            await index_file(filepath)
     except LookupError:
         raise
     except Exception:

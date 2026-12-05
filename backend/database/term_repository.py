@@ -5,7 +5,7 @@ from sqlalchemy import text
 from sqlmodel.ext.asyncio.session import AsyncSession
 from backend.database.connection import engine, get_session
 import backend.models.db_models as models
-from sqlmodel import select
+from sqlmodel import delete, select
 
 
 async def process_csv_to_pg_db(filepath: str, enriched_path: str, category: str, category_id: str, subject: str, subject_id: str):
@@ -117,6 +117,19 @@ async def get_rows_by_id(ids: list[str]) -> list[models.Term]:
 async def get_uploaded_files() -> list[str]:
     async with AsyncSession(engine) as session:
         result = await session.exec(
-            select(models.Files.full_file_name).order_by(models.Files.full_file_name)
+            select(models.Files.full_file_name).order_by(
+                models.Files.full_file_name)
         )
         return list(result.all())
+
+
+async def file_exists(filepath: str) -> bool:
+    async with AsyncSession(engine) as session:
+        return await session.get(models.Files, filepath) is not None
+
+
+async def delete_file_from_db(filepath: str) -> None:
+    async with AsyncSession(engine) as session:
+        async with session.begin():
+            await session.exec(delete(models.Term).where(models.Term.file_of_origin == filepath))
+            await session.exec(delete(models.Files).where(models.Files.full_file_name == filepath))

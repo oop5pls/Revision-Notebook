@@ -1,7 +1,6 @@
 term,definition
-Primary Key,A unique identifier for each row in a database table
-Foreign Key,A reference to a primary key in another table
-Normalization,Organizing database tables to reduce redundancy
-Deadlock,A situation where transactions wait indefinitely for each other
-Binary Search,An algorithm that searches sorted data by dividing the search space
-Stack,A data structure operating in last-in-first-out order
+Graph,A graph ist of points and vertices
+Hamilton path,A path going through all points of a graph without repeating a vertice
+Hamiltonian graph,A graph that has a hamiltonian path
+Tree graph,A tree graph is a graph without cycles
+Dijkstra algorithm,An algorithm that finds the shortest path from point A to point B in a graph

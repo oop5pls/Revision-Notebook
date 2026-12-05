@@ -115,7 +115,7 @@ class RetrievalIntegrationTests(unittest.IsolatedAsyncioTestCase):
                         result = await process_csv_to_db(str(source), 'Computer Science', 'Databases')
                         self.assertEqual(result['status'], 'indexed')
                         self.assertEqual(collection.count(), 6)
-                        self.assertEqual((await api.get('/file/list')).json(), [{'filename': 'test_terms.csv'}])
+                        self.assertEqual((await api.get('/file/list')).json(), [{'id': str(source), 'filename': 'test_terms.csv'}])
 
                         for question, expected in [
                             ('How can I uniquely identify a database row?', 'Primary Key'),
@@ -130,6 +130,11 @@ class RetrievalIntegrationTests(unittest.IsolatedAsyncioTestCase):
                                 self.assertIn(expected, [doc['term'] for doc in docs])
                                 self.assertEqual([doc['term_id'] for doc in docs],
                                                  chroma.query_natural_language(question, 2))
+                        deleted = await api.delete('/file/delete', params={'file_id': str(source)})
+                        self.assertEqual(deleted.status_code, 200)
+                        self.assertEqual((await api.get('/file/list')).json(), [])
+                        self.assertEqual(collection.count(), 0)
+                        self.assertEqual((await api.post('/query', json={'query': 'anything'})).json()['results'], [])
             finally:
                 client.close()
 
