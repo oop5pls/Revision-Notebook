@@ -1,10 +1,9 @@
 import logging
 from pathlib import Path
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from backend.services.file_storage import save_upload_file, remove_upload
-from backend.services.deletion import delete_file as delete_uploaded_file, DeletionError
+from backend.services.file_storage import save_upload_file, remove_upload, delete_file_from_db
 from backend.services.file_validation import validate_file_type
 from backend.services.ingestion import process_csv_to_db, retry_file_index
 from backend.database.term_repository import get_uploaded_files
@@ -14,7 +13,6 @@ logger = logging.getLogger(__name__)
 
 
 class UploadedFileResponse(BaseModel):
-    id: str
     filename: str
 
 
@@ -26,7 +24,7 @@ class IndexRetry(BaseModel):
 async def list_files():
     paths = await get_uploaded_files()
     return [
-        UploadedFileResponse(id=path, filename=path.replace(
+        UploadedFileResponse(filename=path.replace(
             '\\', '/').rsplit('/', 1)[-1])
         for path in paths
     ]
@@ -83,15 +81,14 @@ async def retry_index(request: IndexRetry):
 
 
 @router.delete('/delete')
-async def delete_file(file_id: str):
+async def delete_file(request: Request):
     try:
-        await delete_uploaded_file(file_id)
-        return {"status": "deleted"}
-    except LookupError as exc:
-        raise HTTPException(404, "File not found") from exc
-    except DeletionError as exc:
-        logger.exception("File deletion failed")
-        raise HTTPException(503, str(exc)) from exc
+        filename = request.query_params.get("filename")
+        if not filename:
+            raise HTTPException(400, "Filename query parameter is required")
+
+        await delete_file_from_db(filename)
+        return JSONResponse(status_code=200, content={"status": "deleted", "filename": filename})
     except Exception as exc:
         logger.exception("File deletion failed")
         raise HTTPException(500, "File deletion failed") from exc

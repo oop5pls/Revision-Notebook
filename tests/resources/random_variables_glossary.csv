@@ -1,0 +1,50 @@
+Random variable,A measurable real-valued function defined on a probability space that assigns a numerical value to each outcome.
+Discrete random variable,A random variable whose possible values form a finite or countably infinite set.
+Continuous random variable,A random variable whose probability distribution admits a density with respect to Lebesgue measure.
+Cumulative distribution function (CDF),"A function describing accumulated probability up to a threshold. The textbook uses F(x) = P(X < x), while the usual modern convention is F(x) = P(X ≤ x)."
+Probability density function (PDF),"A nonnegative function f with integral one over the real line, such that probabilities of intervals are obtained by integrating f over those intervals."
+Probability mass function (PMF),A function assigning probability P(X = x) to each possible value of a discrete random variable.
+Uniform distribution,"A continuous distribution on [a,b], where a < b, with constant density 1/(b-a) on that interval and zero elsewhere."
+Expected value,"The probability-weighted average of a random variable; for a continuous variable with density f, E[X] = ∫ x f(x) dx, provided the absolute first moment is finite."
+Variance,"The expected squared deviation from the mean, Var(X) = E[(X-E[X])²], measuring dispersion around the expected value."
+Standard deviation,"The nonnegative square root of variance, expressed in the same units as the random variable."
+Raw moment,"The expectation E[X^k] of the kth power of a random variable, when it exists."
+Independence,A property of random variables for which joint event probabilities factor into the product of their individual event probabilities.
+Riemann-Stieltjes integral,An integral of the form ∫ g(x) dF(x) that generalizes ordinary integration and can express expectations for discrete and continuous distributions.
+Characteristic function,"The complex-valued function φ(t) = E[exp(itX)], which exists for every real-valued random variable and uniquely determines its distribution."
+Laplace-Stieltjes transform,"For a nonnegative random variable X, the transform L(s) = E[exp(-sX)] for s ≥ 0, useful for analyzing distributions and sums of independent variables."
+Singular distribution,A distribution concentrated on a set of Lebesgue measure zero; in the singular continuous case its CDF is continuous but it has no probability density.
+Cauchy distribution,A heavy-tailed continuous distribution whose standard form has density 1/[π(1+x²)] and has neither a finite mean nor a finite variance.
+Transformation of a random variable,"The construction of a new random variable Y = g(X) using a measurable function g, with its distribution determined by that of X and the transformation."
+Change-of-variable formula,"For a differentiable invertible transformation Y = g(X) with differentiable inverse, the transformed density is f_Y(y) = f_X(g⁻¹(y)) times the absolute derivative of g⁻¹ at y."
+Probability integral transform,"If X has a continuous CDF F, then F(X) follows the uniform distribution on [0,1]."
+Inverse transform sampling,"A method for generating a target distribution by applying its generalized quantile function to a uniform random variable on (0,1)."
+Exponential distribution,A continuous waiting-time distribution with rate λ > 0 and density λ exp(-λx) for x ≥ 0; its mean is 1/λ.
+Memoryless property,"The property P(X > s+t given X > s) = P(X > t) for s,t ≥ 0, characteristic of exponential waiting times among continuous nonnegative distributions."
+Survival function,The probability S(x) = P(X > x) that a random variable exceeds a threshold x; for a continuous distribution it equals 1-F(x).
+Normal distribution,"A continuous distribution with mean μ and variance σ² > 0, having density exp(-(x-μ)²/(2σ²))/(σ√(2π))."
+Standard normal distribution,"The normal distribution with mean zero and variance one, commonly denoted N(0,1)."
+Standardization,"The transformation Z = (X-μ)/σ for a variable with finite mean μ and positive standard deviation σ, producing a variable with mean zero and variance one."
+Quantile,A threshold associated with a cumulative probability p; conventionally Q(p) = inf{x : P(X ≤ x) ≥ p} for 0 < p < 1.
+Random vector,"An ordered collection of random variables defined on the same probability space, representing a multidimensional random outcome."
+Joint distribution function,A function describing the probability that all components of a random vector lie below their respective thresholds.
+Joint probability density,"A nonnegative multidimensional function integrating to one, whose integral over a region gives the probability that a random vector belongs to that region."
+Marginal distribution,"The distribution of one component or subset of components of a random vector, obtained by eliminating the other components through integration or summation."
+Conditional density,"For jointly continuous X and Y, the density of X given Y = y is f_XY(x,y)/f_Y(y) wherever the marginal density f_Y(y) is positive."
+Conditional expectation,"The expected value of a random variable under a conditional distribution, representing its average given specified information about another variable or event."
+Covariance,"A measure of joint linear variation defined by Cov(X,Y) = E[(X-E[X])(Y-E[Y])] when the second moments are finite."
+Correlation coefficient,"The normalized covariance Cov(X,Y)/(σ_X σ_Y), ranging from -1 to 1 when both standard deviations are finite and positive."
+Uncorrelated random variables,Random variables with zero covariance; this does not generally imply independence.
+Covariance matrix,"A square matrix whose entry in row i and column j is Cov(X_i,X_j), with component variances on the diagonal."
+Bivariate normal distribution,A joint distribution of two random variables for which every linear combination is normally distributed or constant.
+Multivariate normal distribution,"A random vector distribution for which every linear combination of its components is normally distributed or constant, determined by its mean vector and covariance matrix."
+Jacobian determinant,"The determinant of the matrix of first partial derivatives of a vector transformation, whose absolute value describes local volume scaling in density transformations."
+Convolution,An operation giving the density of the sum of independent continuous random variables: f_Z(z) = ∫ f_X(x) f_Y(z-x) dx.
+Gamma distribution,"A continuous distribution on positive values with shape α > 0 and rate λ > 0, having density λ^α x^(α-1) exp(-λx)/Γ(α)."
+Chi-square distribution,"The distribution of the sum of squares of k independent standard normal random variables, with k degrees of freedom."
+Student's t-distribution,"The distribution of Z/√(V/k), where Z is standard normal and V is an independent chi-square variable with k degrees of freedom."
+F-distribution,"The distribution of (U/m)/(V/n), where U and V are independent chi-square variables with m and n degrees of freedom respectively."
+Chebyshev's inequality,"For a random variable with finite mean μ and variance σ², P(|X-μ| ≥ ε) ≤ σ²/ε² for every ε > 0."
+Weak law of large numbers,"For independent identically distributed random variables with finite mean, the sample average converges in probability to that mean as the sample size increases."
+Convergence in distribution,Convergence of the distribution functions of a sequence of random variables to a limiting distribution function at every continuity point of the latter.
+Central limit theorem,"For independent identically distributed random variables with finite mean μ and finite positive variance σ², the standardized sum (Σ X_i-nμ)/(σ√n) converges in distribution to N(0,1)."

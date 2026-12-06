@@ -1,5 +1,5 @@
 const CONFIG = {
-    queryRoute: "/query",
+    queryRoute: "/query/answer",
     fileUploadRoute: "/file/upload",
     fileListRoute: "/file/list",
     fileDeleteRoute: "/file/delete",
@@ -22,7 +22,7 @@ queryForm?.addEventListener("submit", async (event) => {
     const query = queryInput?.value.trim();
     if (!query || !resultsBox || resultsBox.getAttribute("aria-busy") === "true") return;
 
-    showQueryMessage("Searching knowledge base...");
+    showQueryMessage("Searching knowledge base and preparing your answer...");
     resultsBox.setAttribute("aria-busy", "true");
     if (submitQueryBtn) submitQueryBtn.disabled = true;
 
@@ -32,12 +32,22 @@ queryForm?.addEventListener("submit", async (event) => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ query }),
         });
-        if (!response.ok) throw new Error(`Query failed: ${response.status}`);
+        if (!response.ok) {
+            const error = await response.json().catch(() => ({}));
+            throw new Error(typeof error.detail === "string" ? error.detail : `Query failed: ${response.status}`);
+        }
 
-        const data = await response.json();
-        renderQueryResults(data.results);
+        await renderStreamingAnswer(response);
     } catch (error) {
-        showQueryMessage(`Error: ${error instanceof Error ? error.message : "Unknown error"}`, "query-error");
+        const message = `Error: ${error instanceof Error ? error.message : "Unknown error"}`;
+        if (resultsBox.querySelector(".query-answer")?.textContent) {
+            const notice = document.createElement("p");
+            notice.className = "query-error";
+            notice.textContent = `Answer interrupted. ${message}`;
+            resultsBox.appendChild(notice);
+        } else {
+            showQueryMessage(message, "query-error");
+        }
     } finally {
         resultsBox.setAttribute("aria-busy", "false");
         if (submitQueryBtn) submitQueryBtn.disabled = false;
@@ -51,41 +61,35 @@ function showQueryMessage(message, className = "placeholder-text") {
     resultsBox.replaceChildren(paragraph);
 }
 
-function renderQueryResults(results) {
-    if (!Array.isArray(results)) throw new Error("Unexpected query response");
-    if (results.length === 0) {
-        showQueryMessage("No matching terms found.");
-        return;
-    }
-
+async function renderStreamingAnswer(response) {
+    if (!response.body) throw new Error("No answer stream received");
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder("utf-8");
     const heading = document.createElement("h2");
     heading.className = "results-heading";
-    heading.textContent = `${results.length} ${results.length === 1 ? "result" : "results"}`;
+    heading.textContent = "Generating answer…";
+    const answer = document.createElement("p");
+    answer.className = "query-answer is-streaming";
+    const text = document.createTextNode("");
+    answer.appendChild(text);
+    resultsBox.replaceChildren(heading, answer);
 
-    const list = document.createElement("ol");
-    list.className = "query-result-list";
-    for (const result of results) {
-        const item = document.createElement("li");
-        item.className = "query-result";
-
-        const term = document.createElement("h3");
-        term.textContent = result.term;
-        const definition = document.createElement("p");
-        definition.className = "query-result-definition";
-        definition.textContent = result.definition;
-        item.append(term, definition);
-
-        if (result.file_of_origin) {
-            const source = document.createElement("p");
-            source.className = "query-result-source";
-            const filename = result.file_of_origin.split(/[\\/]/).pop();
-            source.textContent = `Source: ${filename}`;
-            item.appendChild(source);
+    try {
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            text.appendData(decoder.decode(value, { stream: true }));
         }
-
-        list.appendChild(item);
+        text.appendData(decoder.decode());
+        if (!text.data.trim()) throw new Error("The model returned an empty answer");
+        heading.textContent = "Answer";
+    } catch (error) {
+        heading.textContent = "Incomplete answer";
+        throw error;
+    } finally {
+        answer.classList.remove("is-streaming");
+        reader.releaseLock();
     }
-    resultsBox.replaceChildren(heading, list);
 }
 
 fileInput?.addEventListener("change", () => {

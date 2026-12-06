@@ -123,6 +123,26 @@ header {
     margin-bottom: 16px;
 }
 
+.query-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.75;
+}
+
+.query-answer.is-streaming::after {
+    content: "▍";
+    color: var(--accent);
+    animation: stream-cursor 1s steps(2, start) infinite;
+}
+
+@keyframes stream-cursor {
+    to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .query-answer.is-streaming::after { animation: none; }
+}
+
 .query-result-list {
     display: grid;
     gap: 12px;

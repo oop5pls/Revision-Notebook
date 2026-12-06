@@ -11,4 +11,6 @@ dependencies = [
     "fastapi[standard]>=0.143.1",
     "sqlalchemy[asyncio]>=2.1.4",
     "sqlmodel>=0.0.48",
+    "openai>=3.65.0",
+    "ollama>=0.6.5",
 ]
