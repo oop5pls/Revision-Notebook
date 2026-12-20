@@ -1,0 +1,1266 @@
+{
+  "input_sha256": "37cca1d6706dd7036f806676d8e52ba8dab037a4acd03fee46dea8142a148de3",
+  "models": [
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "liquid/lfm-3-1.7b:free"
+  ],
+  "questions": [
+    {
+      "question_id": 1,
+      "question": "What is a multiset?",
+      "context": [
+        {
+          "term": "Multiset",
+          "definition": "An unordered collection that records how many times each element occurs. Two copies of the same element count as two occurrences."
+        },
+        {
+          "term": "n-combination with repetition",
+          "definition": "An unordered selection of n elements in which an element may be selected more than once. The multiplicity of each element determines the selection."
+        },
+        {
+          "term": "n-combination",
+          "definition": "An unordered selection of n distinct elements of a set. Selections with the same elements represent the same combination regardless of their ordering."
+        },
+        {
+          "term": "n-permutation with repetition",
+          "definition": "An ordered selection of n elements in which the same element may occupy several positions. Both the selected elements and their ordering determine the outcome."
+        },
+        {
+          "term": "Bijection rule",
+          "definition": "Two finite sets have the same size if their elements can be paired one to one with no element left unpaired."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "A multiset is an unordered collection that records how many times each element occurs, so that two copies of the same element count as two occurrences."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "A **multiset** is described as an *unordered* collection that keeps track of the number of times each element appears. In other words, it records how many occurrences of each element there are—two copies of the same element count as two distinct occurrences. This means the order of elements does not matter, but the multiplicity of each element is explicitly noted."
+        }
+      }
+    },
+    {
+      "question_id": 2,
+      "question": "What is an ordinary generating function?",
+      "context": [
+        {
+          "term": "Ordinary generating function",
+          "definition": "A formal power series in which the coefficient of x^n is the sequence term a_n. The sequence is read directly from the coefficients."
+        },
+        {
+          "term": "Exponential generating function",
+          "definition": "A formal power series in which the coefficient of x^n is a_n divided by n factorial. Multiply the coefficient by n factorial to recover the sequence term."
+        },
+        {
+          "term": "Convolution of sequences",
+          "definition": "The coefficient sequence of the product of two ordinary generating functions. Its nth term is the sum of a_i times b_(n-i) over all i from 0 to n."
+        },
+        {
+          "term": "General solution of a recurrence",
+          "definition": "A parameterized description of all sequences satisfying a recurrence. Assigning values to the free parameters yields a particular sequence."
+        },
+        {
+          "term": "Binomial series",
+          "definition": "The expansion of (1 + x)^alpha in powers of x using generalized binomial coefficients. The series terminates when alpha is a nonnegative integer."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "An ordinary generating function is a formal power series whose coefficient of \\(x^n\\) equals the sequence term \\(a_n\\); the sequence can be read directly from these coefficients."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "An **ordinary generating function** is a *formal* power series written as  \n\n\\[\nG(x)=\\sum_{n\\ge 0} a_n\\,x^n,\n\\]\n\nwhere each coefficient \\(a_n\\) of \\(x^n\\) is precisely the \\(n\\)-th term of the underlying sequence \\((a_0,a_1,a_2,\\dots)\\). Thus, the whole sequence can be read directly off the coefficients of the series—there is no extra scaling or factorial factor involved. This distinguishes it from other types such as exponential generating functions, where the coefficients would be divided by \\(n!\\)."
+        }
+      }
+    },
+    {
+      "question_id": 3,
+      "question": "What is a derangement?",
+      "context": [
+        {
+          "term": "Derangement",
+          "definition": "A permutation in which no element stays in its original position. Viewed as a mapping, it has no fixed points."
+        },
+        {
+          "term": "n-permutation",
+          "definition": "An ordered selection of n distinct elements of a set. Rearranging the same elements gives a different outcome."
+        },
+        {
+          "term": "n-permutation with repetition",
+          "definition": "An ordered selection of n elements in which the same element may occupy several positions. Both the selected elements and their ordering determine the outcome."
+        },
+        {
+          "term": "Transversal of a family of sets",
+          "definition": "A selection of one representative from each set in a family in which all the chosen representatives are distinct."
+        },
+        {
+          "term": "Matching saturating one part",
+          "definition": "A set of edges in a bipartite graph that pairs every vertex in one designated part with a distinct neighbor in the other part. Vertices in the other part may be left unmatched."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "A derangement is a permutation in which no element remains in its original position; as a mapping it has no fixed points."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "A **derangement** is a particular kind of permutation of a set of \\(n\\) distinct elements. In other words, it is an ordered arrangement (a mapping from the original positions to new positions) in which **no element remains in its original spot**. Formally, viewed as a function on the set, a derangement has **no fixed points**—for every element \\(i\\), the image \\(f(i)\\) is different from \\(i\\). Thus, all elements are displaced from their starting positions."
+        }
+      }
+    },
+    {
+      "question_id": 4,
+      "question": "What is a homogeneous recurrence?",
+      "context": [
+        {
+          "term": "Associated homogeneous recurrence",
+          "definition": "The recurrence obtained from a given nonhomogeneous linear recurrence by setting its forcing term to zero and keeping the coefficients of the preceding sequence terms."
+        },
+        {
+          "term": "Homogeneous recurrence",
+          "definition": "A linear recurrence whose forcing term f(n) is identically zero. Its right-hand side consists entirely of terms involving earlier sequence values."
+        },
+        {
+          "term": "Particular solution of a recurrence",
+          "definition": "One specific sequence that satisfies the recurrence. For a nonhomogeneous recurrence, adding the general solution of its associated homogeneous recurrence to one particular solution gives the general solution."
+        },
+        {
+          "term": "Nonhomogeneous recurrence",
+          "definition": "A linear recurrence with a forcing term f(n) that is not identically zero. This term is specified independently of the sequence values."
+        },
+        {
+          "term": "General solution of a recurrence",
+          "definition": "A parameterized description of all sequences satisfying a recurrence. Assigning values to the free parameters yields a particular sequence."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "A homogeneous recurrence is a linear recurrence whose forcing term f(n) is identically zero, so its right‑hand side consists solely of terms that involve earlier values of the sequence."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "A **homogeneous recurrence** is a linear recurrence relation in which the “forcing” or non‑homogeneous part is zero.  \nIn other words, for such a recurrence the right‑hand side contains only terms that involve earlier values of the same sequence—there is no separate forcing term \\(f(n)\\) added independently of the past sequence values.  \n\nEquivalently, one obtains a homogeneous recurrence by taking a given non‑homogeneous linear recurrence and setting its forcing term (the \\(f(n)\\) term) to zero while keeping all coefficients of the preceding sequence terms unchanged. This resulting equation is called the *associated homogeneous recurrence*."
+        }
+      }
+    },
+    {
+      "question_id": 5,
+      "question": "What is an isolated vertex?",
+      "context": [
+        {
+          "term": "Isolated vertex",
+          "definition": "A vertex of degree zero. It has neither an edge to another vertex nor a loop."
+        },
+        {
+          "term": "Source vertex",
+          "definition": "A vertex of indegree zero in a directed graph. No arc ends at that vertex."
+        },
+        {
+          "term": "Self-dual graph",
+          "definition": "A planar graph isomorphic to its dual. The graph of a tetrahedron is an example."
+        },
+        {
+          "term": "Graph complement",
+          "definition": "A simple graph on the same vertices as the original simple graph. Two distinct vertices are adjacent exactly when they are nonadjacent in the original."
+        },
+        {
+          "term": "Simple graph",
+          "definition": "An undirected graph in which edges join distinct vertices and each pair of vertices is joined by at most one edge."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "An isolated vertex is a vertex of degree zero—it has no edges to any other vertex and no loops."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "An **isolated vertex** is defined within a *simple graph* as a vertex whose degree is zero. This means the vertex has **no edge** connecting it to any other vertex, and it also **does not have a loop** (a self‑edge) attached to it. In other words, it is completely disconnected from the rest of the graph."
+        }
+      }
+    },
+    {
+      "question_id": 6,
+      "question": "What is a complete bipartite graph?",
+      "context": [
+        {
+          "term": "Complete bipartite graph",
+          "definition": "A simple bipartite graph in which every vertex of either part is joined to every vertex of the other part. No edge lies within a part."
+        },
+        {
+          "term": "Bipartite graph",
+          "definition": "A graph whose vertices can be split into two disjoint parts so that each edge joins a vertex in one part to a vertex in the other."
+        },
+        {
+          "term": "Complete graph",
+          "definition": "A simple graph in which every pair of distinct vertices is joined by an edge. The complete graph on n vertices is denoted by K_n."
+        },
+        {
+          "term": "Hall's marriage condition",
+          "definition": "Every subset of the designated part of a bipartite graph has at least as many distinct neighbors as it has vertices. This is necessary and sufficient for a matching that saturates the designated part."
+        },
+        {
+          "term": "Matching saturating one part",
+          "definition": "A set of edges in a bipartite graph that pairs every vertex in one designated part with a distinct neighbor in the other part. Vertices in the other part may be left unmatched."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "A complete bipartite graph is a simple bipartite graph in which the vertices are split into two disjoint parts and every vertex of one part is joined to every vertex of the other part, with no edges existing within a part."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "A **bipartite graph** is a graph whose vertices can be divided into two disjoint groups (parts) such that every edge connects a vertex from one part to a vertex from the other part—there are no edges that stay inside a single part.\n\nA **complete bipartite graph** builds on this idea by requiring *every* possible connection between the two parts. Formally, it is a simple bipartite graph in which **each vertex of one part is joined to every vertex of the other part**, and there are **no edges that lie within either part**. In other words, the bipartite graph’s vertex set is split into two sets \\(X\\) and \\(Y\\); the edge set consists exactly of all pairs \\(\\{x,y\\}\\) with \\(x\\in X\\), \\(y\\in Y\\). This “all‑cross” connectivity distinguishes a complete bipartite graph from a general bipartite graph, where only some of those cross connections may be missing."
+        }
+      }
+    },
+    {
+      "question_id": 7,
+      "question": "What is a forest?",
+      "context": [
+        {
+          "term": "Forest",
+          "definition": "A graph with no cycles. Each of its connected components is a tree."
+        },
+        {
+          "term": "Tree",
+          "definition": "A connected graph with no cycles. A tree with n vertices has n minus one edges."
+        },
+        {
+          "term": "Spanning forest",
+          "definition": "An acyclic spanning subgraph with the same connected components as the original graph. It contains one spanning tree for each original component."
+        },
+        {
+          "term": "Leaf vertex",
+          "definition": "A vertex of degree one. Exactly one edge end is incident to it, and that edge joins it to another vertex."
+        },
+        {
+          "term": "Spanning tree",
+          "definition": "A spanning subgraph that is connected and acyclic. It includes every vertex of the original graph."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "A forest is a graph that contains no cycles, and each of its connected components is a tree."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "A **forest** is a graph that contains **no cycles**. Moreover, **each of its connected components must be a tree**. In other words, a forest is an acyclic graph whose individual pieces (its connected components) are trees—each component being a tree with \\(n\\) vertices having exactly \\(n-1\\) edges. Thus a forest is simply a collection of one or more trees that together span all the vertices of the original graph."
+        }
+      }
+    },
+    {
+      "question_id": 8,
+      "question": "What is a minimum spanning tree?",
+      "context": [
+        {
+          "term": "Minimum spanning tree",
+          "definition": "A spanning tree of a connected weighted graph whose edge weights have the smallest possible sum among all spanning trees."
+        },
+        {
+          "term": "Spanning tree",
+          "definition": "A spanning subgraph that is connected and acyclic. It includes every vertex of the original graph."
+        },
+        {
+          "term": "Spanning forest",
+          "definition": "An acyclic spanning subgraph with the same connected components as the original graph. It contains one spanning tree for each original component."
+        },
+        {
+          "term": "Cycle rank",
+          "definition": "The number of edges removed to obtain a spanning forest. For a graph with m edges, n vertices, and k connected components, this is m minus n plus k."
+        },
+        {
+          "term": "Tree",
+          "definition": "A connected graph with no cycles. A tree with n vertices has n minus one edges."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "A minimum spanning tree is a spanning tree of a connected weighted graph whose edge weights have the smallest possible total sum among all spanning trees."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "A **minimum spanning tree** (MST) is a *spanning tree* of a connected weighted graph—meaning it must include every vertex of the original graph, be connected, and contain no cycles—so that the **sum of the edge‑weights** in this tree is as small as possible. In other words, among all possible spanning trees of the graph, the MST is the one whose total weight is the smallest.  \n\n(For reference, a *spanning tree* itself is defined as a spanning subgraph that is connected and acyclic and contains every vertex of the original graph.)"
+        }
+      }
+    },
+    {
+      "question_id": 9,
+      "question": "What is the crossing number of a graph?",
+      "context": [
+        {
+          "term": "Crossing number",
+          "definition": "The minimum number of edge crossings away from shared endpoints over all drawings of a graph in the plane. A planar graph has crossing number zero."
+        },
+        {
+          "term": "Euler's formula for planar graphs",
+          "definition": "For a connected graph embedded in the plane, n minus m plus f equals two. Here n counts vertices, m counts edges, and f counts faces including the unbounded face."
+        },
+        {
+          "term": "Nonplanar graph",
+          "definition": "A graph for which every drawing in the plane has at least one intersection between edges away from their shared endpoints."
+        },
+        {
+          "term": "Eulerian graph",
+          "definition": "A connected graph that has a closed trail traversing every edge exactly once. Equivalently, every vertex has even degree."
+        },
+        {
+          "term": "General graph",
+          "definition": "An undirected graph that may contain loops and multiple edges. Several distinct edges may join the same pair of vertices."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "The crossing number of a graph is the minimum number of edge crossings—excluding those at shared endpoints—across all possible drawings of the graph in the plane; a planar graph has crossing number zero."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "The **crossing number** of an (undirected) graph is the *minimum* number of edge‑edge intersections that must occur in any drawing of the graph in the plane, provided the intersections are counted only when two edges cross each other away from their shared endpoints. In other words, you look at every possible way to place the vertices and draw the edges on a flat surface and count how many times the edges cross; the crossing number is the smallest such count among all those drawings.  \n\nIf a graph can be drawn without any such crossings—i.e., if there exists a planar embedding—then its crossing number is **zero**, because a planar graph admits a drawing with no edge intersections. Conversely, for a non‑planar graph, every possible drawing will have at least one crossing, so its crossing number is positive (the exact value depends on the specific graph)."
+        }
+      }
+    },
+    {
+      "question_id": 10,
+      "question": "What is a Latin square?",
+      "context": [
+        {
+          "term": "Latin square",
+          "definition": "A Latin rectangle with the same number of rows and columns. Each symbol occurs exactly once in every row and every column."
+        },
+        {
+          "term": "Latin rectangle",
+          "definition": "An m-by-n array filled with symbols from 1 to n so that no symbol occurs twice in any row or column."
+        },
+        {
+          "term": "Adjacency matrix",
+          "definition": "A square matrix with one row and one column per vertex. Off-diagonal entries count edges between vertex pairs, and under the source convention a diagonal entry counts each loop twice."
+        },
+        {
+          "term": "Leaf vertex",
+          "definition": "A vertex of degree one. Exactly one edge end is incident to it, and that edge joins it to another vertex."
+        },
+        {
+          "term": "Parallel edges",
+          "definition": "Distinct edges joining the same pair of vertices. Each edge contributes separately to the degrees of its endpoints."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "A Latin square is a Latin rectangle whose number of rows equals its number of columns, with each symbol appearing exactly once in every row and every column."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "A **Latin square** is a square array—i.e., a table with the same number of rows and columns—as a *Latin rectangle* in which each symbol appears **exactly once in every row and also exactly once in every column**.  \n\nIn other words, if you have an \\(m \\times m\\) grid (a Latin square), fill its cells with symbols from 1 to \\(m\\) so that no symbol is repeated within any single row and none is repeated within any single column. This makes it a special case of a Latin rectangle where the number of rows equals the number of columns."
+        }
+      }
+    },
+    {
+      "question_id": 11,
+      "question": "Under the glossary's convention, what is a proper assignment of colors to vertices called when it uses exactly k distinct colors?",
+      "context": [
+        {
+          "term": "k-coloring of vertices",
+          "definition": "Under the source convention, a proper vertex coloring that uses exactly k distinct colors."
+        },
+        {
+          "term": "k-colorable graph",
+          "definition": "A graph admitting a proper vertex coloring with at most k colors. A smaller number of colors may suffice."
+        },
+        {
+          "term": "k-chromatic graph",
+          "definition": "A graph whose vertices can be properly colored using k colors and cannot be properly colored using fewer."
+        },
+        {
+          "term": "Proper vertex coloring",
+          "definition": "An assignment of one color to each vertex such that the endpoints of every edge have different colors."
+        },
+        {
+          "term": "Chromatic number",
+          "definition": "The fewest colors needed to color vertices so that adjacent vertices receive different colors."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "A proper assignment of colors to vertices that uses exactly k distinct colors is called a **k‑coloring of vertices**."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "According to the glossary’s conventions, a **proper** way to assign colors to the vertices—where each vertex gets one color and neighboring vertices always receive different colors—and where **exactly k distinct colors are used** is called a **“k‑coloring of vertices.”**  \n\nIn other words, an assignment that satisfies the proper‑vertex‑coloring condition *and* employs precisely \\(k\\) different colors is defined as a **k‑coloring of vertices**. (This contrasts with a “k‑colorable graph,” which only requires at most \\(k\\) colors, and a “k‑chromatic graph,” which needs exactly \\(k\\) colors and no fewer.)"
+        }
+      }
+    },
+    {
+      "question_id": 12,
+      "question": "What do you call a graph if its vertices admit a proper coloring with k colors or fewer, even when fewer colors suffice?",
+      "context": [
+        {
+          "term": "k-colorable graph",
+          "definition": "A graph admitting a proper vertex coloring with at most k colors. A smaller number of colors may suffice."
+        },
+        {
+          "term": "k-chromatic graph",
+          "definition": "A graph whose vertices can be properly colored using k colors and cannot be properly colored using fewer."
+        },
+        {
+          "term": "k-coloring of vertices",
+          "definition": "Under the source convention, a proper vertex coloring that uses exactly k distinct colors."
+        },
+        {
+          "term": "Proper vertex coloring",
+          "definition": "An assignment of one color to each vertex such that the endpoints of every edge have different colors."
+        },
+        {
+          "term": "Chromatic number",
+          "definition": "The fewest colors needed to color vertices so that adjacent vertices receive different colors."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "A **k‑colorable graph**."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "A graph that can be properly colored with **at most k** colors—even though it might actually be colorable with fewer colors—is called a **k‑colorable graph**.  In other words, it has a proper vertex coloring using k colors (or any smaller number) for its vertices, but the definition does not demand that k be the smallest possible number of colors."
+        }
+      }
+    },
+    {
+      "question_id": 13,
+      "question": "What do you call a graph if a proper vertex coloring needs at least k colors and exactly k colors suffice?",
+      "context": [
+        {
+          "term": "k-colorable graph",
+          "definition": "A graph admitting a proper vertex coloring with at most k colors. A smaller number of colors may suffice."
+        },
+        {
+          "term": "k-chromatic graph",
+          "definition": "A graph whose vertices can be properly colored using k colors and cannot be properly colored using fewer."
+        },
+        {
+          "term": "k-coloring of vertices",
+          "definition": "Under the source convention, a proper vertex coloring that uses exactly k distinct colors."
+        },
+        {
+          "term": "Proper vertex coloring",
+          "definition": "An assignment of one color to each vertex such that the endpoints of every edge have different colors."
+        },
+        {
+          "term": "Chromatic number",
+          "definition": "The fewest colors needed to color vertices so that adjacent vertices receive different colors."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "A **k‑chromatic graph**."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "answer": "A graph that must be properly colored with **at least k** colors, yet can be properly colored with **exactly k** colors, is called a **k‑chromatic graph** (equivalently, a graph whose chromatic number is k).  \n\n- “Properly vertex coloring” means assigning one color to each vertex so that adjacent vertices receive different colors.  \n- A *k‑colorable* graph only guarantees a coloring with **at most** k colors; it does not say whether fewer colors would work.  \n- A *k‑chromatic* graph satisfies both conditions: it can be colored with k colors, and no coloring with fewer than k colors is possible. This matches the description “needs at least k colors and exactly k colors suffice.”"
+        }
+      }
+    },
+    {
+      "question_id": 14,
+      "question": "Which invariant gives the minimum palette size when every pair of adjacent vertices must receive different colors?",
+      "context": [
+        {
+          "term": "Chromatic number",
+          "definition": "The fewest colors needed to color vertices so that adjacent vertices receive different colors."
+        },
+        {
+          "term": "k-coloring of vertices",
+          "definition": "Under the source convention, a proper vertex coloring that uses exactly k distinct colors."
+        },
+        {
+          "term": "Chromatic index",
+          "definition": "The fewest colors needed to color edges so that distinct edges sharing a vertex receive different colors."
+        },
+        {
+          "term": "Proper vertex coloring",
+          "definition": "An assignment of one color to each vertex such that the endpoints of every edge have different colors."
+        },
+        {
+          "term": "k-chromatic graph",
+          "definition": "A graph whose vertices can be properly colored using k colors and cannot be properly colored using fewer."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "answer": "The chromatic number."
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "error": "OpenRouter returned HTTP 429.",
+          "status_code": 429
+        }
+      }
+    },
+    {
+      "question_id": 15,
+      "question": "Which invariant gives the minimum palette size when any two distinct edges sharing a vertex must receive different colors?",
+      "context": [
+        {
+          "term": "Chromatic number",
+          "definition": "The fewest colors needed to color vertices so that adjacent vertices receive different colors."
+        },
+        {
+          "term": "k-coloring of vertices",
+          "definition": "Under the source convention, a proper vertex coloring that uses exactly k distinct colors."
+        },
+        {
+          "term": "Chromatic index",
+          "definition": "The fewest colors needed to color edges so that distinct edges sharing a vertex receive different colors."
+        },
+        {
+          "term": "Proper vertex coloring",
+          "definition": "An assignment of one color to each vertex such that the endpoints of every edge have different colors."
+        },
+        {
+          "term": "k-colorable graph",
+          "definition": "A graph admitting a proper vertex coloring with at most k colors. A smaller number of colors may suffice."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 16,
+      "question": "What do you call a plane map whose regions can be given at most k colors, with different colors required only when regions share a boundary edge?",
+      "context": [
+        {
+          "term": "k-face-colorable map",
+          "definition": "A plane map whose faces can be colored with at most k colors so that faces sharing an edge receive different colors. Sharing a vertex alone imposes no such restriction."
+        },
+        {
+          "term": "k-colorable graph",
+          "definition": "A graph admitting a proper vertex coloring with at most k colors. A smaller number of colors may suffice."
+        },
+        {
+          "term": "k-chromatic graph",
+          "definition": "A graph whose vertices can be properly colored using k colors and cannot be properly colored using fewer."
+        },
+        {
+          "term": "k-coloring of vertices",
+          "definition": "Under the source convention, a proper vertex coloring that uses exactly k distinct colors."
+        },
+        {
+          "term": "Chromatic number",
+          "definition": "The fewest colors needed to color vertices so that adjacent vertices receive different colors."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 17,
+      "question": "Which connectivity property holds if a directed graph becomes connected when its arrows are ignored, even though some ordered pair of vertices is unreachable when the arrows are followed?",
+      "context": [
+        {
+          "term": "Weakly connected directed graph",
+          "definition": "A directed graph whose underlying undirected graph is connected. Reachability for this property is checked after ignoring arc directions."
+        },
+        {
+          "term": "Strongly connected directed graph",
+          "definition": "A directed graph in which each vertex can reach every other vertex by a walk that follows the directions of the arcs."
+        },
+        {
+          "term": "Directed graph",
+          "definition": "A graph in which each arc has a specified start and end. An arc from u to v and an arc from v to u are distinct possible arcs."
+        },
+        {
+          "term": "Simple directed graph",
+          "definition": "A directed graph with no loops and at most one arc for each ordered pair of distinct vertices. Arcs in opposite directions between two vertices may coexist."
+        },
+        {
+          "term": "Connected graph",
+          "definition": "A graph in which every vertex can reach every other vertex by a walk. It has exactly one connected component."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 18,
+      "question": "Which connectivity property requires every vertex in a directed graph to reach every other vertex by following the arrows?",
+      "context": [
+        {
+          "term": "Strongly connected directed graph",
+          "definition": "A directed graph in which each vertex can reach every other vertex by a walk that follows the directions of the arcs."
+        },
+        {
+          "term": "Weakly connected directed graph",
+          "definition": "A directed graph whose underlying undirected graph is connected. Reachability for this property is checked after ignoring arc directions."
+        },
+        {
+          "term": "Directed graph",
+          "definition": "A graph in which each arc has a specified start and end. An arc from u to v and an arc from v to u are distinct possible arcs."
+        },
+        {
+          "term": "Connected graph",
+          "definition": "A graph in which every vertex can reach every other vertex by a walk. It has exactly one connected component."
+        },
+        {
+          "term": "Eulerian directed graph",
+          "definition": "A connected directed graph with a closed directed trail that traverses every arc exactly once."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 19,
+      "question": "What property does an undirected graph have if its edges can be assigned directions so that every vertex can then reach every other vertex?",
+      "context": [
+        {
+          "term": "Directed graph",
+          "definition": "A graph in which each arc has a specified start and end. An arc from u to v and an arc from v to u are distinct possible arcs."
+        },
+        {
+          "term": "Strongly orientable graph",
+          "definition": "An undirected graph whose edges can be given directions so that the resulting directed graph is strongly connected."
+        },
+        {
+          "term": "Simple directed graph",
+          "definition": "A directed graph with no loops and at most one arc for each ordered pair of distinct vertices. Arcs in opposite directions between two vertices may coexist."
+        },
+        {
+          "term": "Eulerian directed graph",
+          "definition": "A connected directed graph with a closed directed trail that traverses every arc exactly once."
+        },
+        {
+          "term": "Source vertex",
+          "definition": "A vertex of indegree zero in a directed graph. No arc ends at that vertex."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 20,
+      "question": "What is the general term for a digraph that forbids loops and repeated arcs in the same direction but permits a pair of vertices to have arcs in both directions?",
+      "context": [
+        {
+          "term": "Simple directed graph",
+          "definition": "A directed graph with no loops and at most one arc for each ordered pair of distinct vertices. Arcs in opposite directions between two vertices may coexist."
+        },
+        {
+          "term": "Directed graph",
+          "definition": "A graph in which each arc has a specified start and end. An arc from u to v and an arc from v to u are distinct possible arcs."
+        },
+        {
+          "term": "Eulerian directed graph",
+          "definition": "A connected directed graph with a closed directed trail that traverses every arc exactly once."
+        },
+        {
+          "term": "Arc",
+          "definition": "A directed connection represented by an ordered pair of vertices. The first is its starting vertex and the second is its ending vertex."
+        },
+        {
+          "term": "Loop",
+          "definition": "An edge whose two ends are the same vertex. In an undirected graph a loop contributes two to that vertex's degree."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 21,
+      "question": "What kind of digraph is obtained by assigning a direction to each edge of a complete graph?",
+      "context": [
+        {
+          "term": "Directed graph",
+          "definition": "A graph in which each arc has a specified start and end. An arc from u to v and an arc from v to u are distinct possible arcs."
+        },
+        {
+          "term": "Eulerian directed graph",
+          "definition": "A connected directed graph with a closed directed trail that traverses every arc exactly once."
+        },
+        {
+          "term": "Complete graph",
+          "definition": "A simple graph in which every pair of distinct vertices is joined by an edge. The complete graph on n vertices is denoted by K_n."
+        },
+        {
+          "term": "Simple directed graph",
+          "definition": "A directed graph with no loops and at most one arc for each ordered pair of distinct vertices. Arcs in opposite directions between two vertices may coexist."
+        },
+        {
+          "term": "Eulerian graph",
+          "definition": "A connected graph that has a closed trail traversing every edge exactly once. Equivalently, every vertex has even degree."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 22,
+      "question": "What kind of tournament guarantees an arc from u to w whenever it has arcs from u to v and from v to w?",
+      "context": [
+        {
+          "term": "Transitive tournament",
+          "definition": "A tournament in which arcs from u to v and from v to w imply an arc from u to w. Equivalently, it has no directed cycles."
+        },
+        {
+          "term": "Tournament",
+          "definition": "A directed graph with exactly one arc between every pair of distinct vertices, in one of the two directions. It is an orientation of a complete graph."
+        },
+        {
+          "term": "Arc",
+          "definition": "A directed connection represented by an ordered pair of vertices. The first is its starting vertex and the second is its ending vertex."
+        },
+        {
+          "term": "Directed graph",
+          "definition": "A graph in which each arc has a specified start and end. An arc from u to v and an arc from v to u are distinct possible arcs."
+        },
+        {
+          "term": "Source vertex",
+          "definition": "A vertex of indegree zero in a directed graph. No arc ends at that vertex."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 23,
+      "question": "What is a vertex called if arrows can leave it but none enter it?",
+      "context": [
+        {
+          "term": "Source vertex",
+          "definition": "A vertex of indegree zero in a directed graph. No arc ends at that vertex."
+        },
+        {
+          "term": "Isolated vertex",
+          "definition": "A vertex of degree zero. It has neither an edge to another vertex nor a loop."
+        },
+        {
+          "term": "Sink vertex",
+          "definition": "A vertex of outdegree zero in a directed graph. No arc starts at that vertex."
+        },
+        {
+          "term": "Nonplanar graph",
+          "definition": "A graph for which every drawing in the plane has at least one intersection between edges away from their shared endpoints."
+        },
+        {
+          "term": "Directed graph",
+          "definition": "A graph in which each arc has a specified start and end. An arc from u to v and an arc from v to u are distinct possible arcs."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 24,
+      "question": "What is a vertex called if arrows can enter it but none leave it?",
+      "context": [
+        {
+          "term": "Source vertex",
+          "definition": "A vertex of indegree zero in a directed graph. No arc ends at that vertex."
+        },
+        {
+          "term": "Isolated vertex",
+          "definition": "A vertex of degree zero. It has neither an edge to another vertex nor a loop."
+        },
+        {
+          "term": "Sink vertex",
+          "definition": "A vertex of outdegree zero in a directed graph. No arc starts at that vertex."
+        },
+        {
+          "term": "Nonplanar graph",
+          "definition": "A graph for which every drawing in the plane has at least one intersection between edges away from their shared endpoints."
+        },
+        {
+          "term": "Directed graph",
+          "definition": "A graph in which each arc has a specified start and end. An arc from u to v and an arc from v to u are distinct possible arcs."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 25,
+      "question": "What do you call a walk that may revisit vertices but never traverses an edge a second time?",
+      "context": [
+        {
+          "term": "Walk",
+          "definition": "A succession of steps along edges, each continuing from the vertex reached by the previous step. Vertices and edges may repeat."
+        },
+        {
+          "term": "Trail",
+          "definition": "A walk that uses each edge at most once. A vertex may be visited again as long as no edge is repeated."
+        },
+        {
+          "term": "Path",
+          "definition": "A trail with distinct vertices, except that the first and last vertices may coincide under the source's convention."
+        },
+        {
+          "term": "Eulerian circuit",
+          "definition": "A closed trail that traverses every edge of the graph exactly once. Vertices may be visited more than once."
+        },
+        {
+          "term": "Semi-Eulerian graph",
+          "definition": "A non-Eulerian graph that nevertheless has a trail traversing every edge exactly once. That trail has distinct start and end vertices."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 26,
+      "question": "What do you call a trail with no repeated vertices, apart from the source's possible exception for its first and last vertex?",
+      "context": [
+        {
+          "term": "Path",
+          "definition": "A trail with distinct vertices, except that the first and last vertices may coincide under the source's convention."
+        },
+        {
+          "term": "Trail",
+          "definition": "A walk that uses each edge at most once. A vertex may be visited again as long as no edge is repeated."
+        },
+        {
+          "term": "Cycle",
+          "definition": "A closed path of positive length. Its first and last vertices are the same, and its other vertices do not repeat."
+        },
+        {
+          "term": "Eulerian circuit",
+          "definition": "A closed trail that traverses every edge of the graph exactly once. Vertices may be visited more than once."
+        },
+        {
+          "term": "Semi-Eulerian graph",
+          "definition": "A non-Eulerian graph that nevertheless has a trail traversing every edge exactly once. That trail has distinct start and end vertices."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 27,
+      "question": "What is a closed route called if it traverses each edge exactly once and is allowed to visit a vertex more than once?",
+      "context": [
+        {
+          "term": "Eulerian circuit",
+          "definition": "A closed trail that traverses every edge of the graph exactly once. Vertices may be visited more than once."
+        },
+        {
+          "term": "Path",
+          "definition": "A trail with distinct vertices, except that the first and last vertices may coincide under the source's convention."
+        },
+        {
+          "term": "Trail",
+          "definition": "A walk that uses each edge at most once. A vertex may be visited again as long as no edge is repeated."
+        },
+        {
+          "term": "Eulerian directed graph",
+          "definition": "A connected directed graph with a closed directed trail that traverses every arc exactly once."
+        },
+        {
+          "term": "Cycle",
+          "definition": "A closed path of positive length. Its first and last vertices are the same, and its other vertices do not repeat."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 28,
+      "question": "What is a cycle called if it visits every vertex exactly once before returning to the start, even if some edges are skipped?",
+      "context": [
+        {
+          "term": "Cycle",
+          "definition": "A closed path of positive length. Its first and last vertices are the same, and its other vertices do not repeat."
+        },
+        {
+          "term": "Hamiltonian cycle",
+          "definition": "A cycle through every vertex of the graph. Every vertex is visited once, with the return to the starting vertex closing the cycle."
+        },
+        {
+          "term": "Eulerian circuit",
+          "definition": "A closed trail that traverses every edge of the graph exactly once. Vertices may be visited more than once."
+        },
+        {
+          "term": "Hamiltonian graph",
+          "definition": "A graph that contains a cycle through every vertex. Such a cycle does not have to use every edge."
+        },
+        {
+          "term": "Semi-Eulerian graph",
+          "definition": "A non-Eulerian graph that nevertheless has a trail traversing every edge exactly once. That trail has distinct start and end vertices."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 29,
+      "question": "What do you call a set of edges whose removal increases the number of connected components, while removing any proper subset would fail to do so?",
+      "context": [
+        {
+          "term": "Disconnecting set of edges",
+          "definition": "A set of edges whose removal increases the number of connected components. Some of its edges may be unnecessary for that increase."
+        },
+        {
+          "term": "Minimal edge cut",
+          "definition": "A disconnecting set of edges that is minimal by inclusion. Removing any proper subset does not increase the number of connected components."
+        },
+        {
+          "term": "Connected component",
+          "definition": "A maximal connected subgraph. It consists of all vertices reachable by walks from any one of its vertices and the edges among them."
+        },
+        {
+          "term": "Spanning subgraph",
+          "definition": "A subgraph that retains all vertices of the original graph. It may keep only some of the edges and may be disconnected."
+        },
+        {
+          "term": "Connected graph",
+          "definition": "A graph in which every vertex can reach every other vertex by a walk. It has exactly one connected component."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 30,
+      "question": "Which subgraph keeps every original vertex and has one tree for each original connected component?",
+      "context": [
+        {
+          "term": "Connected component",
+          "definition": "A maximal connected subgraph. It consists of all vertices reachable by walks from any one of its vertices and the edges among them."
+        },
+        {
+          "term": "Subgraph",
+          "definition": "A graph formed by selecting vertices and edges of another graph. Both endpoints of every selected edge must also be selected."
+        },
+        {
+          "term": "Spanning subgraph",
+          "definition": "A subgraph that retains all vertices of the original graph. It may keep only some of the edges and may be disconnected."
+        },
+        {
+          "term": "Tree",
+          "definition": "A connected graph with no cycles. A tree with n vertices has n minus one edges."
+        },
+        {
+          "term": "Spanning tree",
+          "definition": "A spanning subgraph that is connected and acyclic. It includes every vertex of the original graph."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 31,
+      "question": "What is conjunctive normal form in propositional logic?",
+      "context": [
+        {
+          "term": "Latin rectangle",
+          "definition": "An m-by-n array filled with symbols from 1 to n so that no symbol occurs twice in any row or column."
+        },
+        {
+          "term": "Proper vertex coloring",
+          "definition": "An assignment of one color to each vertex such that the endpoints of every edge have different colors."
+        },
+        {
+          "term": "Hall's marriage condition",
+          "definition": "Every subset of the designated part of a bipartite graph has at least as many distinct neighbors as it has vertices. This is necessary and sufficient for a matching that saturates the designated part."
+        },
+        {
+          "term": "Sum rule",
+          "definition": "If each outcome belongs to exactly one of several mutually exclusive groups, the total number of outcomes is the sum of the group sizes."
+        },
+        {
+          "term": "Product rule",
+          "definition": "If a choice is made in successive steps and the number of options at each step is independent of which previous options were chosen, multiply the option counts to obtain the total number of complete choices."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 32,
+      "question": "In a directed acyclic graph, what order does a topological sort require for the endpoints of each arc?",
+      "context": [
+        {
+          "term": "Directed graph",
+          "definition": "A graph in which each arc has a specified start and end. An arc from u to v and an arc from v to u are distinct possible arcs."
+        },
+        {
+          "term": "Arc",
+          "definition": "A directed connection represented by an ordered pair of vertices. The first is its starting vertex and the second is its ending vertex."
+        },
+        {
+          "term": "Eulerian directed graph",
+          "definition": "A connected directed graph with a closed directed trail that traverses every arc exactly once."
+        },
+        {
+          "term": "Simple directed graph",
+          "definition": "A directed graph with no loops and at most one arc for each ordered pair of distinct vertices. Arcs in opposite directions between two vertices may coexist."
+        },
+        {
+          "term": "Source vertex",
+          "definition": "A vertex of indegree zero in a directed graph. No arc ends at that vertex."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 33,
+      "question": "How does Bellman–Ford test for a reachable negative-weight cycle after its relaxation passes?",
+      "context": [
+        {
+          "term": "Traveling salesman problem",
+          "definition": "Find a Hamiltonian cycle of minimum total weight in a complete weighted graph. The tour visits every vertex and returns to the start."
+        },
+        {
+          "term": "Cycle",
+          "definition": "A closed path of positive length. Its first and last vertices are the same, and its other vertices do not repeat."
+        },
+        {
+          "term": "Hamiltonian cycle",
+          "definition": "A cycle through every vertex of the graph. Every vertex is visited once, with the return to the starting vertex closing the cycle."
+        },
+        {
+          "term": "Chinese postman problem",
+          "definition": "Find a closed walk of minimum total weight in a weighted graph that traverses every edge at least once. Edges may be traversed more than once."
+        },
+        {
+          "term": "Semi-Hamiltonian graph",
+          "definition": "A graph that has a path through every vertex but no cycle through every vertex. The spanning path is open."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 34,
+      "question": "Which two forbidden subdivisions appear in Kuratowski's characterization of planar graphs?",
+      "context": [
+        {
+          "term": "Planar graph",
+          "definition": "A graph that can be drawn in the plane with edges meeting only at shared endpoints. The existence of one such drawing is sufficient."
+        },
+        {
+          "term": "Euler's formula for planar graphs",
+          "definition": "For a connected graph embedded in the plane, n minus m plus f equals two. Here n counts vertices, m counts edges, and f counts faces including the unbounded face."
+        },
+        {
+          "term": "Nonplanar graph",
+          "definition": "A graph for which every drawing in the plane has at least one intersection between edges away from their shared endpoints."
+        },
+        {
+          "term": "Self-dual graph",
+          "definition": "A planar graph isomorphic to its dual. The graph of a tetrahedron is an example."
+        },
+        {
+          "term": "Homeomorphic graphs",
+          "definition": "Two graphs that can be obtained from the same graph by subdividing edges with new vertices of degree two."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 35,
+      "question": "What bounds does Vizing's theorem give for the chromatic index of a simple graph in terms of its maximum degree?",
+      "context": [
+        {
+          "term": "Chromatic index",
+          "definition": "The fewest colors needed to color edges so that distinct edges sharing a vertex receive different colors."
+        },
+        {
+          "term": "Chromatic number",
+          "definition": "The fewest colors needed to color vertices so that adjacent vertices receive different colors."
+        },
+        {
+          "term": "k-chromatic graph",
+          "definition": "A graph whose vertices can be properly colored using k colors and cannot be properly colored using fewer."
+        },
+        {
+          "term": "k-colorable graph",
+          "definition": "A graph admitting a proper vertex coloring with at most k colors. A smaller number of colors may suffice."
+        },
+        {
+          "term": "Proper vertex coloring",
+          "definition": "An assignment of one color to each vertex such that the endpoints of every edge have different colors."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 36,
+      "question": "What recurrence does the Held–Karp dynamic programming algorithm use to solve the traveling salesman problem?",
+      "context": [
+        {
+          "term": "Traveling salesman problem",
+          "definition": "Find a Hamiltonian cycle of minimum total weight in a complete weighted graph. The tour visits every vertex and returns to the start."
+        },
+        {
+          "term": "Chinese postman problem",
+          "definition": "Find a closed walk of minimum total weight in a weighted graph that traverses every edge at least once. Edges may be traversed more than once."
+        },
+        {
+          "term": "Order of a recurrence",
+          "definition": "The greatest lag with a nonzero coefficient. For a recurrence whose last nonzero lag term is c_r times a_(n-r), the order is r."
+        },
+        {
+          "term": "Hamiltonian cycle",
+          "definition": "A cycle through every vertex of the graph. Every vertex is visited once, with the return to the starting vertex closing the cycle."
+        },
+        {
+          "term": "General solution of a recurrence",
+          "definition": "A parameterized description of all sequences satisfying a recurrence. Assigning values to the free parameters yields a particular sequence."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 37,
+      "question": "What condition on bridges does Robbins's theorem give for a connected undirected graph to admit a strongly connected orientation?",
+      "context": [
+        {
+          "term": "Strongly orientable graph",
+          "definition": "An undirected graph whose edges can be given directions so that the resulting directed graph is strongly connected."
+        },
+        {
+          "term": "Strongly connected directed graph",
+          "definition": "A directed graph in which each vertex can reach every other vertex by a walk that follows the directions of the arcs."
+        },
+        {
+          "term": "Weakly connected directed graph",
+          "definition": "A directed graph whose underlying undirected graph is connected. Reachability for this property is checked after ignoring arc directions."
+        },
+        {
+          "term": "Crossing number",
+          "definition": "The minimum number of edge crossings away from shared endpoints over all drawings of a graph in the plane. A planar graph has crossing number zero."
+        },
+        {
+          "term": "Planar graph",
+          "definition": "A graph that can be drawn in the plane with edges meeting only at shared endpoints. The existence of one such drawing is sufficient."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 38,
+      "question": "How did Hall originally word the problem in his paper, and what terms did he use for the objects being selected?",
+      "context": [
+        {
+          "term": "Hall's marriage condition",
+          "definition": "Every subset of the designated part of a bipartite graph has at least as many distinct neighbors as it has vertices. This is necessary and sufficient for a matching that saturates the designated part."
+        },
+        {
+          "term": "Latin rectangle",
+          "definition": "An m-by-n array filled with symbols from 1 to n so that no symbol occurs twice in any row or column."
+        },
+        {
+          "term": "n-combination with repetition",
+          "definition": "An unordered selection of n elements in which an element may be selected more than once. The multiplicity of each element determines the selection."
+        },
+        {
+          "term": "Traveling salesman problem",
+          "definition": "Find a Hamiltonian cycle of minimum total weight in a complete weighted graph. The tour visits every vertex and returns to the start."
+        },
+        {
+          "term": "Matching saturating one part",
+          "definition": "A set of edges in a bipartite graph that pairs every vertex in one designated part with a distinct neighbor in the other part. Vertices in the other part may be left unmatched."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 39,
+      "question": "A bipartite graph satisfies Hall's marriage condition. Does this guarantee a matching that covers its designated part, and which exact vertex pairs are matched?",
+      "context": [
+        {
+          "term": "Hall's marriage condition",
+          "definition": "Every subset of the designated part of a bipartite graph has at least as many distinct neighbors as it has vertices. This is necessary and sufficient for a matching that saturates the designated part."
+        },
+        {
+          "term": "Matching saturating one part",
+          "definition": "A set of edges in a bipartite graph that pairs every vertex in one designated part with a distinct neighbor in the other part. Vertices in the other part may be left unmatched."
+        },
+        {
+          "term": "Complete bipartite graph",
+          "definition": "A simple bipartite graph in which every vertex of either part is joined to every vertex of the other part. No edge lies within a part."
+        },
+        {
+          "term": "Bipartite graph",
+          "definition": "A graph whose vertices can be split into two disjoint parts so that each edge joins a vertex in one part to a vertex in the other."
+        },
+        {
+          "term": "Graph complement",
+          "definition": "A simple graph on the same vertices as the original simple graph. Two distinct vertices are adjacent exactly when they are nonadjacent in the original."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    },
+    {
+      "question_id": 40,
+      "question": "What edge-weight restriction does the glossary give for Dijkstra's algorithm, and what rule does its implementation use to break ties between vertices with the same tentative distance?",
+      "context": [
+        {
+          "term": "Dijkstra's algorithm",
+          "definition": "An algorithm for computing shortest distances from a source in a graph with nonnegative edge weights. Each step finalizes the smallest tentative distance that has not yet been finalized."
+        },
+        {
+          "term": "Shortest-path problem",
+          "definition": "Given two specified vertices, find a path between them with the smallest total edge weight. The endpoints are fixed in advance."
+        },
+        {
+          "term": "Chinese postman problem",
+          "definition": "Find a closed walk of minimum total weight in a weighted graph that traverses every edge at least once. Edges may be traversed more than once."
+        },
+        {
+          "term": "Weighted graph",
+          "definition": "A graph in which each edge has a numerical weight. The weight of a subgraph is the sum of the weights of its edges."
+        },
+        {
+          "term": "Path",
+          "definition": "A trail with distinct vertices, except that the first and last vertices may coincide under the source's convention."
+        }
+      ],
+      "answers": {
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": null,
+        "liquid/lfm-3-1.7b:free": null
+      }
+    }
+  ]
+}

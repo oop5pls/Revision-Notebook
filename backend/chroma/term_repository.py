@@ -43,19 +43,4 @@ def delete_vectors_by_file(file_of_origin: str):
     if (file_of_origin is None or file_of_origin.strip() == ""):
         raise ValueError("Invalid file_of_origin")
 
-    collection = get_collection()
-    if (collection.count() == 0):
-        raise LookupError("No vectors in the collection to delete.")
-
-    # Query for all vectors with the specified file_of_origin
-    result = collection.query(
-        query_texts=[f"file_of_origin:{file_of_origin}"], n_results=collection.count()
-    )
-    vector_ids_to_delete = result["ids"][0]
-
-    if not vector_ids_to_delete:
-        raise LookupError(
-            f"No vectors found for file_of_origin: {file_of_origin}")
-
-    # Delete the vectors by their IDs
-    collection.delete(ids=vector_ids_to_delete)
+    get_collection().delete(where={"file_of_origin": file_of_origin})

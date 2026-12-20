@@ -1,10 +1,10 @@
 import logging
 from pathlib import Path
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Request
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from backend.services.file_storage import save_upload_file, remove_upload, delete_file_from_db
-from backend.services.file_validation import validate_file_type
+from backend.services.deletion import DeletionError, delete_file as delete_uploaded_file
+from backend.services.file_storage import save_upload_file, remove_upload
 from backend.services.ingestion import process_csv_to_db, retry_file_index
 from backend.database.term_repository import get_uploaded_files
 
@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class UploadedFileResponse(BaseModel):
+    id: str
     filename: str
 
 
@@ -24,7 +25,7 @@ class IndexRetry(BaseModel):
 async def list_files():
     paths = await get_uploaded_files()
     return [
-        UploadedFileResponse(filename=path.replace(
+        UploadedFileResponse(id=path, filename=path.replace(
             '\\', '/').rsplit('/', 1)[-1])
         for path in paths
     ]
@@ -41,17 +42,10 @@ async def upload(
         if not category.strip() or not subject.strip():
             raise HTTPException(422, "Category and subject must not be blank")
         extension = Path(file.filename or "").suffix.lower()
-        if extension in {".xlsx", ".xls"}:
-            raise HTTPException(501, "Excel insertion is not implemented yet")
-        if extension != ".csv":
+        if extension not in {".csv", ".xlsx", ".xls"}:
             raise HTTPException(415, "Unsupported file extension")
         saved_path = await save_upload_file(file)
-        try:
-            with open(saved_path, "rb") as stream:
-                validate_file_type(stream, file.filename or "")
-        except ValueError as exc:
-            raise HTTPException(422, str(exc)) from exc
-        result = await process_csv_to_db(saved_path, category, subject)
+        result = await process_csv_to_db(saved_path, category, subject, upload_file=file)
         return JSONResponse(status_code=202 if result["retryable"] else 200, content=result)
     except HTTPException:
         raise
@@ -81,14 +75,15 @@ async def retry_index(request: IndexRetry):
 
 
 @router.delete('/delete')
-async def delete_file(request: Request):
+async def delete_file(file_id: str):
     try:
-        filename = request.query_params.get("filename")
-        if not filename:
-            raise HTTPException(400, "Filename query parameter is required")
-
-        await delete_file_from_db(filename)
-        return JSONResponse(status_code=200, content={"status": "deleted", "filename": filename})
+        await delete_uploaded_file(file_id)
+        return {"status": "deleted"}
+    except LookupError as exc:
+        raise HTTPException(404, "File not found") from exc
+    except DeletionError as exc:
+        logger.exception("File deletion failed")
+        raise HTTPException(503, str(exc)) from exc
     except Exception as exc:
         logger.exception("File deletion failed")
         raise HTTPException(500, "File deletion failed") from exc

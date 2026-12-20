@@ -123,11 +123,13 @@ async def get_uploaded_files() -> list[str]:
         return list(result.all())
 
 
-async def delete_file_from_db(filename: str):
+async def file_exists(filepath: str) -> bool:
     async with AsyncSession(engine) as session:
-        result = await session.exec(
-            delete(models.Term).where(
-                models.Term.file_of_origin == filename),
-            delete(models.Files).where(models.Files.full_file_name == filename)
-        )
-        return result.rowcount
+        return await session.get(models.Files, filepath) is not None
+
+
+async def delete_file_from_db(filepath: str) -> None:
+    async with AsyncSession(engine) as session:
+        async with session.begin():
+            await session.exec(delete(models.Term).where(models.Term.file_of_origin == filepath))
+            await session.exec(delete(models.Files).where(models.Files.full_file_name == filepath))

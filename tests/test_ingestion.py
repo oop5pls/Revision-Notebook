@@ -1,4 +1,5 @@
 import asyncio
+import csv
 import io
 import os
 from pathlib import Path
@@ -12,37 +13,39 @@ from httpx import AsyncClient, ASGITransport
 from starlette.datastructures import UploadFile
 from backend.api.files_router import router
 from backend.services import ingestion, file_storage
-from backend.services.csv_parser import enrich_csv
 
 
 class IngestionTests(unittest.IsolatedAsyncioTestCase):
     async def test_cleanup_and_pending_after_commit(self):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / 'enriched.csv'
-            path.touch()
+            source = Path(directory) / 'source.csv'
+            source.write_text('a,b\n', encoding='utf-8')
             committed = AsyncMock()
+
             async def fail_index(_):
-                self.assertFalse(path.exists())
                 committed.assert_awaited_once()
+                self.assertFalse(Path(committed.await_args.args[1]).exists())
                 raise RuntimeError('index offline')
-            with patch.object(ingestion, 'enrich_csv', return_value=str(path)), patch.object(
-                ingestion, 'process_csv_to_pg_db', committed
-            ), patch.object(ingestion, 'index_file', fail_index):
-                result = await ingestion.process_csv_to_db('source.csv', 'Category', 'Subject')
+
+            with patch.object(ingestion, 'process_csv_to_pg_db', committed), patch.object(
+                ingestion, 'index_file', fail_index
+            ):
+                result = await ingestion.process_csv_to_db(str(source), 'Category', 'Subject')
             self.assertEqual(result['status'], 'indexing_pending')
             self.assertTrue(result['retryable'])
 
     async def test_cleanup_on_database_failure(self):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / 'enriched.csv'
-            path.touch()
-            with patch.object(ingestion, 'enrich_csv', return_value=str(path)), patch.object(
+            source = Path(directory) / 'source.csv'
+            source.write_text('a,b\n', encoding='utf-8')
+            with patch.object(
                 ingestion, 'process_csv_to_pg_db', AsyncMock(side_effect=RuntimeError('db offline'))
-            ), patch.object(ingestion, 'index_file', AsyncMock()) as index:
+            ) as store, patch.object(ingestion, 'index_file', AsyncMock()) as index:
                 with self.assertRaises(RuntimeError):
-                    await ingestion.process_csv_to_db('source.csv', 'Category', 'Subject')
+                    await ingestion.process_csv_to_db(str(source), 'Category', 'Subject')
                 index.assert_not_awaited()
-            self.assertFalse(path.exists())
+                store.assert_awaited_once()
+                self.assertFalse(Path(store.await_args.args[1]).exists())
 
     async def test_same_filename_unique_storage(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(file_storage, 'UPLOAD_ROOT', Path(directory)):
@@ -79,14 +82,41 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.json(), [])
 
     async def test_validation_error_and_cleanup(self):
-        with patch('backend.api.files_router.save_upload_file', AsyncMock(return_value='saved.csv')), patch(
-            'backend.api.files_router.open', unittest.mock.mock_open()
-        ), patch('backend.api.files_router.validate_file_type', side_effect=ValueError('bad CSV')), patch(
-            'backend.api.files_router.remove_upload'
-        ) as cleanup:
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            file_storage, 'UPLOAD_ROOT', Path(directory)
+        ), patch.object(ingestion, 'process_csv_to_pg_db', AsyncMock()) as store:
             response = await self.client.post('/file/upload', files={'file': ('terms.csv', b'invalid')}, data={'category': 'c', 'subject': 's'})
-        self.assertEqual(response.status_code, 422)
-        cleanup.assert_called_once_with('saved.csv')
+            self.assertEqual(response.status_code, 422)
+            self.assertEqual(response.json()['detail'], 'Invalid term or definition at CSV line 1')
+            store.assert_not_awaited()
+            self.assertEqual(list(Path(directory).iterdir()), [])
+
+    async def test_upload_csv_with_optional_header(self):
+        async def store(filepath, enriched_path, _category, category_id, _subject, subject_id):
+            with open(enriched_path, encoding='utf-8', newline='') as stream:
+                rows = list(csv.reader(stream))
+            self.assertEqual(
+                rows[0], ['term', 'definition', 'term_id', 'subject_id', 'category_id', 'file_of_origin']
+            )
+            self.assertEqual([row[:2] for row in rows[1:]], [
+                ['a', 'definition with a comma, and more text'],
+                ['b', 'another definition'],
+            ])
+            self.assertTrue(all(row[3:] == [subject_id, category_id, filepath] for row in rows[1:]))
+
+        data_rows = b'a,"definition with a comma, and more text"\nb,another definition\n'
+        for header in (b'', b'Term,Definition\n', b'\xef\xbb\xbfTerm,Definition\n'):
+            with self.subTest(header=header), tempfile.TemporaryDirectory() as directory:
+                with patch.object(file_storage, 'UPLOAD_ROOT', Path(directory)), patch.object(
+                    ingestion, 'process_csv_to_pg_db', AsyncMock(side_effect=store)
+                ) as persist, patch.object(ingestion, 'index_file', AsyncMock()):
+                    response = await self.client.post(
+                        '/file/upload',
+                        files={'file': ('terms.csv', header + data_rows)},
+                        data={'category': 'c', 'subject': 's'},
+                    )
+                self.assertEqual(response.status_code, 200)
+                persist.assert_awaited_once()
 
     async def test_server_failure_is_not_success(self):
         with patch('backend.api.files_router.save_upload_file', AsyncMock(side_effect=OSError('disk full'))):
@@ -96,13 +126,14 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
     async def test_original_upload_removed_after_processing(self):
         for status, retryable, code in [('indexed', False, 200), ('indexing_pending', True, 202)]:
             with self.subTest(status=status), tempfile.TemporaryDirectory() as directory:
-                async def process(path, category, subject):
+                async def process(path, category, subject, *, upload_file):
                     self.assertTrue(Path(path).is_file())
+                    self.assertEqual(upload_file.filename, 'terms.csv')
                     return {'status': status, 'path': path, 'retryable': retryable}
 
                 with patch.object(file_storage, 'UPLOAD_ROOT', Path(directory)), patch(
-                    'backend.api.files_router.validate_file_type'
-                ), patch('backend.api.files_router.process_csv_to_db', side_effect=process):
+                    'backend.api.files_router.process_csv_to_db', side_effect=process
+                ):
                     response = await self.client.post('/file/upload',
                         files={'file': ('terms.csv', b'term,definition\na,b')},
                         data={'category': 'c', 'subject': 's'})
