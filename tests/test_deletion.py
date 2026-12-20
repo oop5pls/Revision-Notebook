@@ -25,14 +25,23 @@ class DeletionTests(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(patch.stopall)
 
     async def test_success(self):
+        selected_file = r'C:\uploads\first\terms & notes.csv'
+        other_file = r'C:\uploads\second\terms & notes.csv'
+        with patch('backend.api.files_router.get_uploaded_files',
+                   AsyncMock(return_value=[selected_file, other_file])):
+            listing = await self.api.get('/file/list')
+        self.assertEqual(listing.status_code, 200)
+        first, second = listing.json()
+        self.assertEqual(first['filename'], second['filename'])
+        self.assertNotEqual(first['id'], second['id'])
+
         def check_order(path):
             deletion.delete_file_from_db.assert_not_awaited()
         self.vectors.side_effect = check_order
-        response = await self.api.delete('/file/delete', params={'file_id': 'unique/terms.csv'})
+        response = await self.api.delete('/file/delete', params={'file_id': first['id']})
         self.assertEqual(response.status_code, 200)
-        self.vectors.assert_called_once_with('unique/terms.csv')
-        deletion.delete_file_from_db.assert_awaited_once_with(
-            'unique/terms.csv')
+        self.vectors.assert_called_once_with(selected_file)
+        deletion.delete_file_from_db.assert_awaited_once_with(selected_file)
         deletion.index_file.assert_not_awaited()
 
     async def test_missing_file(self):

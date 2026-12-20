@@ -1,7 +1,6 @@
 from pathlib import Path
 import shutil
 import uuid
-from backend.database.term_repository import delete_file_from_db
 
 UPLOAD_ROOT = Path(__file__).resolve().parents[2] / "uploads"
 

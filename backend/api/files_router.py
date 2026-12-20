@@ -3,9 +3,8 @@ from pathlib import Path
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from backend.services.deletion import DeletionError, delete_file as delete_uploaded_file
 from backend.services.file_storage import save_upload_file, remove_upload
-from backend.services.deletion import delete_file as delete_uploaded_file, DeletionError
-from backend.services.file_validation import validate_file_type
 from backend.services.ingestion import process_csv_to_db, retry_file_index
 from backend.database.term_repository import get_uploaded_files
 
@@ -43,17 +42,10 @@ async def upload(
         if not category.strip() or not subject.strip():
             raise HTTPException(422, "Category and subject must not be blank")
         extension = Path(file.filename or "").suffix.lower()
-        if extension in {".xlsx", ".xls"}:
-            raise HTTPException(501, "Excel insertion is not implemented yet")
-        if extension != ".csv":
+        if extension not in {".csv", ".xlsx", ".xls"}:
             raise HTTPException(415, "Unsupported file extension")
         saved_path = await save_upload_file(file)
-        try:
-            with open(saved_path, "rb") as stream:
-                validate_file_type(stream, file.filename or "")
-        except ValueError as exc:
-            raise HTTPException(422, str(exc)) from exc
-        result = await process_csv_to_db(saved_path, category, subject)
+        result = await process_csv_to_db(saved_path, category, subject, upload_file=file)
         return JSONResponse(status_code=202 if result["retryable"] else 200, content=result)
     except HTTPException:
         raise
